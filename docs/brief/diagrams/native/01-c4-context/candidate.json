@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Assessment context and human control",
+    "output": "brief/diagrams/interactive/01-c4-context.html",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "repository": {"url": "https://github.com/bcgov/csbc-remediator-scanner-bcgov", "revision": "ccee30cebf11394dab0308d9c2eccd87089ce403", "link_mode": "local-only"}
+  },
+  "components": [
+    {"id": "operator", "type": "external", "label": "Operator", "sublabel": "Selects mode and scope", "icon": "person", "pos": [40, 240], "size": [150, 70], "sources": [{"path": "pipeline/00_discover/CONTEXT.md", "line": 22, "end_line": 32}]},
+    {"id": "agent", "type": "backend", "label": "Security agent", "sublabel": "Follows stage contracts", "tag": "not a stage runner", "pos": [410, 235], "size": [170, 80], "sources": [{"path": "CONTEXT.md", "line": 15, "end_line": 25}, {"path": "governance/rules.md", "line": 39, "end_line": 47}, {"path": "pipeline/00_discover/CONTEXT.md", "line": 28, "end_line": 46}]},
+    {"id": "owner", "type": "external", "label": "Named owner", "sublabel": "Scope and acceptance", "icon": "person", "pos": [420, 40], "size": [150, 70], "sources": [{"path": "governance/rules.md", "line": 28, "end_line": 35}, {"path": "governance/rules.md", "line": 78, "end_line": 81}]},
+    {"id": "target", "type": "external", "label": "Running application", "sublabel": "Already running; default", "tag": "approved scope only", "pos": [830, 135], "size": [190, 80], "sources": [{"path": "pipeline/00_discover/CONTEXT.md", "line": 28, "end_line": 42}]},
+    {"id": "source", "type": "external", "label": "Selected source", "sublabel": "Explicit repository + revision", "tag": "no endpoint requests", "pos": [825, 335], "size": [200, 80], "sources": [{"path": "pipeline/00_discover/CONTEXT.md", "line": 43, "end_line": 46}]},
+    {"id": "evidence", "type": "database", "label": "Stage evidence", "sublabel": "Findings, method and limits", "pos": [400, 460], "size": [190, 70], "sources": [{"path": "pipeline/00_discover/CONTEXT.md", "line": 57, "end_line": 71}, {"path": "knowledge/index.md", "line": 4, "end_line": 8}]}
+  ],
+  "connections": [
+    {"id": "request", "from": "operator", "to": "agent", "label": "mode + scope"},
+    {"id": "approval", "from": "owner", "to": "agent", "label": "explicit approval", "variant": "security"},
+    {"id": "bounded", "from": "agent", "to": "target", "label": "bounded recon"},
+    {"id": "source-read", "from": "agent", "to": "source", "label": "source-only read"},
+    {"id": "record", "from": "agent", "to": "evidence", "label": "record evidence"}
+  ],
+  "cards": [
+    {"dot": "rose", "title": "Permission stays separate", "items": ["Run read-only host reconnaissance before the first target request.", "Each active test needs specific approval; infrastructure and credentials need separate authorization.", "No production targets or production credentials."]},
+    {"dot": "cyan", "title": "Committed contract, not runtime proof", "items": ["Pinned dev/ccee30c documents stages 00-06.", "Verified handoffs can advance with owner acceptance pending.", "A person merges before 06; the agent never merges."]},
+    {"dot": "amber", "title": "Local extensions, separately identified", "items": ["The working tree adds 07_report after owner acceptance of 06 and explicit stage_enter / stage_exit observations.", "These extensions are not committed ccee30c evidence. The gallery records their source hashes.", "Five architectural layers define the agent. Operations observes it; the Control Center does not run assessments."]}
+  ]
+}

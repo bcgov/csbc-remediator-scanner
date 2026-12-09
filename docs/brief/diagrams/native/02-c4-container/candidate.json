@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Five architectural layers and the Operations plane",
+    "output": "brief/diagrams/interactive/02-c4-container.html",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "repository": {"url": "https://github.com/bcgov/csbc-remediator-scanner-bcgov", "revision": "ccee30cebf11394dab0308d9c2eccd87089ce403", "link_mode": "local-only"}
+  },
+  "components": [
+    {"id": "identity", "type": "frontend", "label": "Identity", "sublabel": "Purpose and behavior", "tag": "AGENTS.md", "pos": [40, 40], "size": [180, 80], "sources": [{"path": "AGENTS.md", "line": 1, "end_line": 22}]},
+    {"id": "workflow", "type": "backend", "label": "Workflow (ICM)", "sublabel": "Current work; stage contracts", "tag": "pipeline/00-06 at ccee30c", "pos": [425, 40], "size": [210, 80], "sources": [{"path": "CONTEXT.md", "line": 1, "end_line": 25}]},
+    {"id": "knowledge", "type": "database", "label": "Knowledge (OKF)", "sublabel": "App facts and domain context", "tag": "owners, findings, decisions", "pos": [800, 40], "size": [210, 80], "sources": [{"path": "knowledge/index.md", "line": 4, "end_line": 8}, {"path": "pipeline/00_discover/CONTEXT.md", "line": 57, "end_line": 71}]},
+    {"id": "capabilities", "type": "messagebus", "label": "Capabilities", "sublabel": "Bounded tools and scripts", "tag": "no scope authority", "pos": [800, 260], "size": [210, 80], "sources": [{"path": "tools/README.md", "line": 1, "end_line": 20}, {"path": "governance/rules.md", "line": 39, "end_line": 47}]},
+    {"id": "governance", "type": "security", "label": "Governance", "sublabel": "Permissions and change control", "tag": "agent stops at Suggest", "pos": [425, 260], "size": [210, 80], "sources": [{"path": "governance/rules.md", "line": 44, "end_line": 81}, {"path": "governance/learning-policy.md", "line": 7, "end_line": 29}]},
+    {"id": "agent", "type": "backend", "label": "Agent runtime", "sublabel": "Judgment; launcher starts provider", "tag": "not a sixth core layer", "pos": [40, 485], "size": [240, 80], "sources": [{"path": "CONTEXT.md", "line": 15, "end_line": 25}, {"path": "agentic.py", "line": 82, "end_line": 92}, {"path": "tools/run_record.py", "line": 203, "end_line": 230}]},
+    {"id": "operations", "type": "database", "label": "Operations records", "sublabel": "Run status and measured metrics", "tag": "local: stage_enter / stage_exit", "pos": [425, 485], "size": [220, 80], "sources": [{"path": "ops/README.md", "line": 1, "end_line": 12}, {"path": "CONTEXT.md", "line": 26, "end_line": 34}]},
+    {"id": "control-center", "type": "frontend", "label": "Agent Control Center", "sublabel": "Local static read-only dashboard", "tag": "no scanner or scheduler", "pos": [800, 485], "size": [230, 80], "sources": [{"path": "apps/control-center/generate.mjs", "line": 1, "end_line": 28}, {"path": "apps/control-center/README.md", "line": 31, "end_line": 44}]}
+  ],
+  "boundaries": [
+    {"kind": "region", "label": "Five core architectural responsibilities", "wraps": ["identity", "workflow", "knowledge", "capabilities", "governance"], "pad": 22},
+    {"kind": "region", "label": "Operations plane: visibility, not workflow control", "wraps": ["operations", "control-center"], "pad": 22}
+  ],
+  "connections": [
+    {"id": "identity-context", "from": "identity", "to": "workflow", "label": "purpose and rules"},
+    {"id": "knowledge-context", "from": "knowledge", "to": "workflow", "label": "domain context"},
+    {"id": "instructions", "from": "agent", "to": "workflow", "label": "read contracts"},
+    {"id": "scope-check", "from": "agent", "to": "governance", "label": "check permissions", "variant": "security"},
+    {"id": "tool-use", "from": "agent", "to": "capabilities", "label": "approved tool use", "variant": "security"},
+    {"id": "run-links", "from": "agent", "to": "operations", "label": "record events"},
+    {"id": "dashboard-read", "from": "control-center", "to": "operations", "label": "read records"}
+  ],
+  "cards": [
+    {"dot": "cyan", "title": "Five layers plus Operations", "items": ["The PPT defines five architectural responsibilities. Operations is an additional observation plane.", "Context arrows describe document dependencies, not documents executing calls or writes.", "The runtime is the actor. Governance is not the telemetry writer. Local mode is still chat only."]},
+    {"dot": "amber", "title": "PPT vision versus implementation", "items": ["ICM is the general work lifecycle; the scanner specializes it into stage contracts.", "OKF includes concepts and business rules; this repository currently emphasizes app facts and findings.", "The dashboard reads run, knowledge and governance files. Analytics and Readiness goals are not implemented metrics."]},
+    {"dot": "rose", "title": "Local extensions, not ccee30c evidence", "items": ["Explicit stage_enter and stage_exit feed run_record.py and local events.jsonl in the working tree.", "The local 07_report contract requires owner acceptance of 06. Neither extension is attributed to the pinned commit.", "Hooks record observations only. They do not verify readiness, authorize actions, accept outputs or advance stages."]}
+  ]
+}

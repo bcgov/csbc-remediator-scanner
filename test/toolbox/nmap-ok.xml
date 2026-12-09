@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<?xml-stylesheet href="file:///usr/bin/../share/nmap/nmap.xsl" type="text/xsl"?>
+<!-- Nmap synthetic fixture -->
+<nmaprun scanner="nmap" args="nmap -sT" start="1" version="7.94">
+<host starttime="1" endtime="2"><status state="up" reason="user-set"/>
+<address addr="127.0.0.1" addrtype="ipv4"/>
+<hostnames><hostname name="lab-host" type="user"/></hostnames>
+<ports>
+<port protocol="tcp" portid="8080"><state state="open" reason="syn-ack"/><service name="http" product="Lab HTTP" version="1.0"/><script id="http-title" output="Synthetic title"/></port>
+<port protocol="tcp" portid="8443"><state state="closed" reason="conn-refused"/></port>
+</ports>
+</host>
+<runstats><finished time="2" elapsed="1.0"/></runstats>
+</nmaprun>

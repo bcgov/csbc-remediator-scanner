@@ -1,0 +1,6 @@
+# Optional extras. Install with: python3 -m pip install -r requirements-optional.txt
+# PyMuPDF is licensed AGPL-3.0 (or commercially by Artifex). It is used only by
+# tools/report_pdf.py to render report.md as PDF and is imported lazily.
+pymupdf==2.1
+# The browser verification executor (tools/verification/browser.py) imports Playwright
+# lazily; it runs inside the verifier-browser container image (containers/verification/).

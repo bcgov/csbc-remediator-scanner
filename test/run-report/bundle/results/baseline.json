@@ -1,0 +1,12 @@
+{
+  "executor": {
+    "name": "synthetic-browser",
+    "provider": "none"
+  },
+  "limitations": [
+    "Synthetic lab only."
+  ],
+  "phase": "baseline",
+  "schema": "csbc.verification.result/v1",
+  "status": "confirmed"
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "run_id": "lab-nmap-001",
+  "tool": "nmap_connect_scan",
+  "target": {"host": "lab.test", "ports": [8080]},
+  "route": "n/a",
+  "method": "n/a",
+  "data_class": "synthetic",
+  "identity_ref": "none",
+  "limits": {"max_seconds": 120, "max_rate": 10, "max_output_bytes": 524288},
+  "approver": "placeholder-lab",
+  "issued_at": "2000-01-01T00:00:00Z",
+  "expires_at": "2000-01-01T01:00:00Z",
+  "approvals": ["recon_connectivity_approval"],
+  "placeholder": true,
+  "network_class": "private",
+  "lab_container": "csbc-lab-synthetic"
+}

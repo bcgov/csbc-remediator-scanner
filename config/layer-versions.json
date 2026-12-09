@@ -1,0 +1,290 @@
+{
+  "layers": {
+    "identity": [
+      {
+        "path": "identity/AGENTS.md",
+        "sha256": "1b086988fa3beceee6ff9b37ff8d72412dedf834c97b4c53d5495ec58ddc6483",
+        "accepted_by": "dev-standing-accept",
+        "accepted_at": "2026-12-09"
+      },
+      {
+        "path": "identity/MANIFESTO.md",
+        "sha256": "a7a6748a32f8fbd33d6f4627e9d5f99e336bab667adc9427c4a8f34341a2753d",
+        "accepted_by": "dev-standing-accept",
+        "accepted_at": "2026-12-09"
+      }
+    ],
+    "workflow": [
+      {
+        "path": "CONTEXT.md",
+        "sha256": "7c32f4518dee36b1544b02e4bed08ce51a29988914e5ae6d867cb29d0111c0c7",
+        "accepted_by": "Repository maintainer",
+        "accepted_at": "2026-12-09"
+      },
+      {
+        "path": "pipeline/00_discover/CONTEXT.md",
+        "sha256": "2194cac8593f02f578c599e9f8f4bccb16ff9be859d96726e96f5af951512e34",
+        "accepted_by": "dev-standing-accept",
+        "accepted_at": "2026-12-09"
+      },
+      {
+        "path": "pipeline/01_triage/CONTEXT.md",
+        "sha256": "7e0d12dfdeff555a9d42f53e5653f55b96e88b353fdd1eeb6b516efa8dbeffa1",
+        "accepted_by": "Repository maintainer",
+        "accepted_at": "2026-12-09"
+      },
+      {
+        "path": "pipeline/02_spec/CONTEXT.md",
+        "sha256": "bbd47ffeb425e58b94eb8fa09fb0a2fe6706bf701a7c75942958ceb5bf5fe6bc",
+        "accepted_by": "Repository maintainer",
+        "accepted_at": "2026-12-09"
+      },
+      {
+        "path": "pipeline/03_plan/CONTEXT.md",
+        "sha256": "b61afc267554da0da971299ad0576f3d0e216c3ff7948aa9c4da635bda988659",
+        "accepted_by": "Repository maintainer",
+        "accepted_at": "2026-12-09"
+      },
+      {
+        "path": "pipeline/04_testdata/CONTEXT.md",
+        "sha256": "2713579f3376592cc942d8728fb2c0ef741416d587fdbc0af8ceae8a64e7abff",
+        "accepted_by": "Repository maintainer",
+        "accepted_at": "2026-12-09"
+      },
+      {
+        "path": "pipeline/05_patch/CONTEXT.md",
+        "sha256": "9f5993b7013ac3e58b5fdfb83dcd6df4d84b0ec35b88debf8068e68ecaf6952b",
+        "accepted_by": "Repository maintainer",
+        "accepted_at": "2026-12-09"
+      },
+      {
+        "path": "pipeline/06_recheck/CONTEXT.md",
+        "sha256": "5a9540f0bf84017e373b54746baf0329d9d286248780a03704fe9b441f64c0c4",
+        "accepted_by": "Repository maintainer",
+        "accepted_at": "2026-12-09"
+      },
+      {
+        "path": "pipeline/07_report/CONTEXT.md",
+        "sha256": "be2fd726e3747fc6bd181dd5cf5b396284c0acd89b5a2c25a18a20b4ec1722ff",
+        "accepted_by": "Repository maintainer",
+        "accepted_at": "2026-12-09"
+      }
+    ],
+    "knowledge": [
+      {
+        "path": "knowledge/index.md",
+        "sha256": "87249201ef0b7b772dce3316f2a1944189e710ebf87846ab8e2fad9a4ddab930",
+        "accepted_by": "dev-standing-accept",
+        "accepted_at": "2026-12-09"
+      },
+      {
+        "path": "knowledge/research-notes.md",
+        "sha256": "71bc35aaecc5c4c51bc094734f5b78cd4efdb2ad8195fb77478427e2b8fcec61",
+        "accepted_by": "Repository maintainer",
+        "accepted_at": "2026-12-09"
+      },
+      {
+        "path": "knowledge/tools/bruno.md",
+        "sha256": "76866e8e1b8b8deb8d765b826e97e166be8ee9e85bd8fa9093622587a1cd3a28",
+        "accepted_by": "Repository maintainer",
+        "accepted_at": "2026-12-09"
+      },
+      {
+        "path": "knowledge/tools/burp.md",
+        "sha256": "e328da8f483a22388dfc529d6da4c45852d112c515d18e64b2dd33fcf2c0a2c7",
+        "accepted_by": "Repository maintainer",
+        "accepted_at": "2026-12-09"
+      },
+      {
+        "path": "knowledge/tools/dalfox.md",
+        "sha256": "eb7e231e8d18fd6ce0cb8df58c2dbbbea7706dfb972cf98c34dba98af0fd96f3",
+        "accepted_by": "Repository maintainer",
+        "accepted_at": "2026-12-09"
+      },
+      {
+        "path": "knowledge/tools/ffuf.md",
+        "sha256": "a941da483acd84280ea035899d0f3c0b08c4d69b4087aae21469d94f98f37481",
+        "accepted_by": "Repository maintainer",
+        "accepted_at": "2026-12-09"
+      },
+      {
+        "path": "knowledge/tools/gitleaks.md",
+        "sha256": "d7db7d917367efedabb7daf76536871a4077db000363ca5efa198b064bbefcb4",
+        "accepted_by": "Repository maintainer",
+        "accepted_at": "2026-12-09"
+      },
+      {
+        "path": "knowledge/tools/httpx.md",
+        "sha256": "dbac2b10fbd0924543f763e323f78c8d8de6162aec0927341d9a165d83659635",
+        "accepted_by": "Repository maintainer",
+        "accepted_at": "2026-12-09"
+      },
+      {
+        "path": "knowledge/tools/jwt_tool.md",
+        "sha256": "dae63694d8c27d6e3abc305f72b9ff515aff90d78a37dcea9a9ddd9a4c823bd4",
+        "accepted_by": "Repository maintainer",
+        "accepted_at": "2026-12-09"
+      },
+      {
+        "path": "knowledge/tools/katana.md",
+        "sha256": "98a2f83777c2cb6d1d0afbf5547cbde13f981571061c923fb10af24609778fa8",
+        "accepted_by": "Repository maintainer",
+        "accepted_at": "2026-12-09"
+      },
+      {
+        "path": "knowledge/tools/newman.md",
+        "sha256": "40b6627188ec1d61bdca128a864b6a2330cc12527f222ac32924f93a2f988300",
+        "accepted_by": "Repository maintainer",
+        "accepted_at": "2026-12-09"
+      },
+      {
+        "path": "knowledge/tools/nikto.md",
+        "sha256": "6384f6f9045f9b8e53009e80a06932191c4c8fbcc2c815171482a67a1586316c",
+        "accepted_by": "Repository maintainer",
+        "accepted_at": "2026-12-09"
+      },
+      {
+        "path": "knowledge/tools/nuclei.md",
+        "sha256": "e9dbe210008f293c696284cfd7ab748590674b57bf8ac0cb59b546d107a2f7cd",
+        "accepted_by": "Repository maintainer",
+        "accepted_at": "2026-12-09"
+      },
+      {
+        "path": "knowledge/tools/osv-scanner.md",
+        "sha256": "f53c46675e3d32af66920a145daac9593af2b8251feea3b08287040bf9412660",
+        "accepted_by": "Repository maintainer",
+        "accepted_at": "2026-12-09"
+      },
+      {
+        "path": "knowledge/tools/schemathesis.md",
+        "sha256": "f88a64878a4e28e51e320e8574a2aa6dfc0c572386c62291af131163d19334a8",
+        "accepted_by": "Repository maintainer",
+        "accepted_at": "2026-12-09"
+      },
+      {
+        "path": "knowledge/tools/semgrep.md",
+        "sha256": "c3308041c47cc421197fb6e0f998d5d8a2dfa0307d880e79a3a0580294502d1f",
+        "accepted_by": "Repository maintainer",
+        "accepted_at": "2026-12-09"
+      },
+      {
+        "path": "knowledge/tools/sqlmap.md",
+        "sha256": "4b77b66c81843c74f19d97999d7c2e68dbe9ac0a819272988fa2d1c5725a81e5",
+        "accepted_by": "Repository maintainer",
+        "accepted_at": "2026-12-09"
+      },
+      {
+        "path": "knowledge/tools/testssl.md",
+        "sha256": "a689a45d8919d282ca2057bbecbb4948308894130c6bd97bc5c91267f8e7b67a",
+        "accepted_by": "Repository maintainer",
+        "accepted_at": "2026-12-09"
+      },
+      {
+        "path": "knowledge/tools/trivy.md",
+        "sha256": "ddd4a9eb01bda68615847a02ac5e41fdcf67b8d21ea41d98e60cfc42edcdd911",
+        "accepted_by": "Repository maintainer",
+        "accepted_at": "2026-12-09"
+      }
+    ],
+    "capabilities": [
+      {
+        "path": "config/tools.json",
+        "sha256": "cbc89cb3136eaed953bfdae95b27efa36d2f8096efee87834889c2aa3d1f5ac4",
+        "accepted_by": "Repository maintainer",
+        "accepted_at": "2026-12-09"
+      },
+      {
+        "path": "config/portfolio.json",
+        "sha256": "11e8284dfdfe734fdfac9a18a150798f83f0e8e5d1db42724598e39dec937317",
+        "accepted_by": "Repository maintainer",
+        "accepted_at": "2026-12-09"
+      },
+      {
+        "path": "knowledge/decisions/toolbox-image-gitleaks_src.md",
+        "sha256": "fdb8615fdda2f2d3b11916f25d2e0f4f64c59ab8d918035ef98ac41f3cceb57e",
+        "accepted_by": "Repository maintainer",
+        "accepted_at": "2026-12-09"
+      },
+      {
+        "path": "knowledge/decisions/toolbox-image-nmap_connect_scan.md",
+        "sha256": "fe4bd7fbc5b3bb4322c7437eb779ee01277c525619af0ef6d1a2988d46ebf363",
+        "accepted_by": "Repository maintainer",
+        "accepted_at": "2026-12-09"
+      },
+      {
+        "path": "knowledge/decisions/toolbox-image-nuclei_templates.md",
+        "sha256": "b0dd83b658e54ef87f801412e421248581267ebbb1712b8f8fb2093b5da64eec",
+        "accepted_by": "Repository maintainer",
+        "accepted_at": "2026-12-09"
+      },
+      {
+        "path": "knowledge/decisions/toolbox-image-osv_scanner_src.md",
+        "sha256": "772e4d3a2f1333e9b3a8b52ba400cec9e2e434f064582d0560e54c3bed3f6992",
+        "accepted_by": "Repository maintainer",
+        "accepted_at": "2026-12-09"
+      },
+      {
+        "path": "knowledge/decisions/toolbox-image-schemathesis_openapi.md",
+        "sha256": "b69179af4ba387267afe8c0dce2b71d5b341a5a591e260129371dd6af47bdffe",
+        "accepted_by": "Repository maintainer",
+        "accepted_at": "2026-12-09"
+      },
+      {
+        "path": "knowledge/decisions/toolbox-image-semgrep_src.md",
+        "sha256": "f0a394474893710a585370a545b4576b655fa700054de7acd2059604254a3da3",
+        "accepted_by": "Repository maintainer",
+        "accepted_at": "2026-12-09"
+      },
+      {
+        "path": "knowledge/decisions/toolbox-image-trivy_fs.md",
+        "sha256": "7a8785bd9c65c836aad8925c652604d27809a29c25c099389dfb532f1e4e23eb",
+        "accepted_by": "Repository maintainer",
+        "accepted_at": "2026-12-09"
+      },
+      {
+        "path": "knowledge/decisions/toolbox-image-trivy_image.md",
+        "sha256": "1d25ab8ab27ac22c55f0326c0aec8b95f6d84a55bad339a4f3cc355b819aa330",
+        "accepted_by": "Repository maintainer",
+        "accepted_at": "2026-12-09"
+      },
+      {
+        "path": "knowledge/decisions/toolbox-image-zap_baseline.md",
+        "sha256": "f00fad2e1de790b41723b4e752f1fe4978cf48cf78c34538865969fcc5d9bb44",
+        "accepted_by": "Repository maintainer",
+        "accepted_at": "2026-12-09"
+      },
+      {
+        "path": "knowledge/decisions/toolbox-image-zap_full_active.md",
+        "sha256": "2c76a63070c6d9212aeb7daa1e2d075174fba3fc8ebcde9428500bc3aed9b1b4",
+        "accepted_by": "Repository maintainer",
+        "accepted_at": "2026-12-09"
+      }
+    ],
+    "governance": [
+      {
+        "path": "governance/rules.md",
+        "sha256": "e81eef230fb27ae07e30be3341da9137518cd842c44ffcd4c2a7f367cc4b0c70",
+        "accepted_by": "Repository maintainer",
+        "accepted_at": "2026-12-09"
+      },
+      {
+        "path": "governance/change-log.md",
+        "sha256": "76ebd2ab17dd697de7cadf8d88fbf460d47cba357b375747f147b8c8464dd94c",
+        "accepted_by": "Repository maintainer",
+        "accepted_at": "2026-12-09"
+      },
+      {
+        "path": "governance/learning-policy.md",
+        "sha256": "f855d0ff18a4e9c4de5bb0935ab5c18ba59076466f9db4daab42d3d8f941043b",
+        "accepted_by": "Repository maintainer",
+        "accepted_at": "2026-12-09"
+      },
+      {
+        "path": "governance/preapprovals.json",
+        "sha256": "b15f99b67c2826dc4799e49ac3d7b27f3d2ed85f1fc26c17c57d8e2c6a9fce4d",
+        "accepted_by": "Repository maintainer",
+        "accepted_at": "2026-12-09"
+      }
+    ]
+  }
+}

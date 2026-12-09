@@ -1,0 +1,20 @@
+CSBC Remediator Scanner
+Copyright 2026 Province of British Columbia
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product includes third-party software and assets. Their copyright
+notices and licenses are listed in THIRD-PARTY-LICENSES.md. In particular:
+
+- BC Sans font files (ui-skin/fonts/), Copyright (c) 2015 Google Inc.,
+  Copyright (c) 2023 Province of B.C., licensed under the SIL Open Font
+  License 1.1. The license text is in ui-skin/fonts/BCSans-LICENSE.txt.
+- Archify (generated diagrams under ops/, ops/diagrams/ and
+  runtime/ui_assets/v2/assets/), Copyright (c) 2026 tt-a1i and
+  Copyright (c) 2025 Cocoon AI, licensed under the Apache License 2.0. The
+  full Archify notice is embedded in each generated file.
+
+The Government of British Columbia logo, the Province of British Columbia
+wordmark and other official marks are not part of this software and are not
+licensed under the Apache License. Do not add them to copies or derivatives
+without permission from the Province.

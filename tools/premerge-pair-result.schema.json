@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "csbc.premerge-pair-result/v1",
+  "title": "reference assessment pre-merge baseline/candidate comparison",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "verification_id",
+    "assessment",
+    "recipe",
+    "verifier_image_sha256",
+    "fixture_sha256",
+    "baseline",
+    "candidate",
+    "comparison",
+    "limitations"
+  ],
+  "properties": {
+    "schema": {
+      "const": "csbc.premerge-pair-result/v1"
+    },
+    "verification_id": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{32}$"
+    },
+    "assessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "app_id",
+        "assessment_run_id",
+        "finding_id"
+      ],
+      "properties": {
+        "app_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
+        },
+        "assessment_run_id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{32}$"
+        },
+        "finding_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
+        }
+      }
+    },
+    "recipe": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reference",
+        "sha256"
+      ],
+      "properties": {
+        "reference": {
+          "type": "string",
+          "pattern": "^knowledge/apps/[A-Za-z0-9][A-Za-z0-9_-]{0,63}/recipes/[A-Za-z0-9][A-Za-z0-9_.-]{0,127}\\.md$"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    },
+    "verifier_image_sha256": {
+      "$ref": "#/$defs/sha256"
+    },
+    "fixture_sha256": {
+      "$ref": "#/$defs/sha256"
+    },
+    "baseline": {
+      "$ref": "#/$defs/baselineRun"
+    },
+    "candidate": {
+      "$ref": "#/$defs/candidateRun"
+    },
+    "comparison": {
+      "enum": [
+        "candidate_not_reproduced",
+        "candidate_still_reproduces",
+        "inconclusive"
+      ]
+    },
+    "limitations": {
+      "type": "array",
+      "maxItems": 16,
+      "items": {
+        "type": "string",
+        "maxLength": 256
+      }
+    }
+  },
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "revision": {
+      "type": "string",
+      "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+    },
+    "runCommon": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "revision",
+        "result_file",
+        "sha256",
+        "status"
+      ],
+      "properties": {
+        "revision": {
+          "$ref": "#/$defs/revision"
+        },
+        "result_file": {
+          "type": "string"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "status": {
+          "enum": [
+            "confirmed",
+            "not_reproduced",
+            "blocked",
+            "inconclusive"
+          ]
+        }
+      },
+      "baselineRun": {
+        "allOf": [
+          {
+            "$ref": "#/$defs/runCommon"
+          },
+          {
+            "properties": {
+              "result_file": {
+                "const": "premerge-baseline-result.json"
+              }
+            }
+          }
+        ]
+      },
+      "candidateRun": {
+        "allOf": [
+          {
+            "$ref": "#/$defs/runCommon"
+          },
+          {
+            "properties": {
+              "result_file": {
+                "const": "premerge-candidate-result.json"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

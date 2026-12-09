@@ -1,0 +1,55 @@
+.shell { display: grid; grid-template-columns: 240px minmax(0, 1fr); min-height: 100vh; }
+.sidebar { position: sticky; top: 0; height: 100vh; overflow-y: auto; background: var(--surface); border-right: 1px solid var(--line); padding: 1.4rem 1rem; display: flex; flex-direction: column; gap: 1.4rem; }
+.brand { padding: 0 .65rem 1.1rem; border-bottom: 1px solid var(--line); }
+.brand strong { display: block; font-size: 1.4rem; font-weight: 700; letter-spacing: -.03em; }
+.brand small, .sidebar-note { color: var(--muted); font-size: .8rem; }
+nav { display: grid; gap: .25rem; }
+nav a { display: flex; align-items: center; gap: .75rem; padding: .5rem .75rem; border-radius: 999px; font-size: .875rem; font-weight: 500; color: var(--muted); text-decoration: none; }
+nav a:hover { color: var(--text); background: var(--raised); }
+nav a[aria-current="page"] { background: var(--raised); color: var(--text); font-weight: 700; border-left: 3px solid var(--gold); border-radius: 0 999px 999px 0; }
+nav a[aria-current="page"] .nav-index { color: inherit; }
+.nav-index { font-family: var(--mono); font-size: .75rem; color: var(--accent); }
+.sidebar-note { margin-top: auto; padding: .65rem; }
+.workspace { min-width: 0; }
+.topbar { background: var(--bg); position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 2rem; border-bottom: 1px solid var(--line); }
+.eyebrow { color: var(--muted); letter-spacing: .12em; font-weight: 600; font-size: .7rem; text-transform: uppercase; margin: 0 0 .2rem; }
+h1 { font-size: 1.25rem; letter-spacing: -.02em; margin: 0; }
+.topbar h1 { font-size: 2rem; font-weight: 700; line-height: 1.15; }
+.actions { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; }
+main { max-width: 1680px; padding: 1.8rem 2rem; margin: 0 auto; }
+.card, .stat { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow); padding: 1.25rem; min-width: 0; }
+.card + .card-full { margin-top: 1rem; }
+.card + .card, .card + .stat-strip, .card + .grid, .card + .table-wrap, .grid + .card, .grid + .table-wrap, .table-wrap + .card, .table-wrap + .table-wrap, #live-tasks > .card + *, #live-tasks > .table-wrap + * { margin-top: 1rem; }
+.grid > .card { margin-top: 0; }
+.card ul { margin: .5rem 0 0; padding-left: 1.1rem; }
+.card li + li { margin-top: .4rem; }
+.card-title { display: flex; align-items: center; justify-content: space-between; gap: .7rem; margin-bottom: .9rem; }
+.card-title h3 { margin: 0; }
+.stat-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 1rem; margin-bottom: 1.4rem; }
+.stat { padding: 1.15rem; }
+.stat .n { font-size: 2rem; line-height: 1.3; font-weight: 650; letter-spacing: -.04em; }
+.stat .label { color: var(--muted); font-size: .8rem; margin-top: .35rem; }
+.stat a { text-decoration: none; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+footer { border-top: 1px solid var(--line); padding: 1rem 2rem; font-size: .78rem; color: var(--muted); }
+@media (max-width: 1050px) {
+  .shell { grid-template-columns: 190px minmax(0, 1fr); }
+  .brand strong { font-size: 1.15rem; }
+  .grid { grid-template-columns: 1fr; }
+  main, .topbar { padding: 1.2rem; }
+}
+@media (max-width: 700px) {
+  .shell { display: block; }
+  .sidebar { position: static; height: auto; overflow: visible; border-right: 0; border-bottom: 1px solid var(--line); padding: .8rem 1rem; gap: .7rem; }
+  .brand { display: flex; justify-content: space-between; align-items: center; padding: 0 0 .5rem; gap: .6rem; }
+  .brand strong { font-size: 1.15rem; }
+  .topbar h1 { font-size: 1.5rem; }
+  nav { display: flex; flex-wrap: wrap; gap: .1rem; }
+  nav a { font-size: .78rem; padding: .5rem; }
+  .nav-index, .sidebar-note { display: none; }
+  .topbar { flex-direction: column; align-items: flex-start; }
+  main { padding: 1rem; }
+  .stat-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+  .stat { padding: .85rem; }
+  .stat .n { font-size: 1.6rem; }
+}

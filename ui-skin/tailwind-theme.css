@@ -1,0 +1,44 @@
+@import "./tokens.css";
+
+/* inline: utilities emit var(--token), so dark/light switching via tokens.css keeps working */
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--text);
+  --color-card: var(--surface);
+  --color-card-foreground: var(--text);
+  --color-popover: var(--raised);
+  --color-popover-foreground: var(--text);
+  --color-primary: var(--gold);
+  --color-primary-foreground: var(--on-gold);
+  --color-secondary: var(--raised);
+  --color-secondary-foreground: var(--text);
+  --color-muted: var(--raised);
+  --color-muted-foreground: var(--muted);
+  --color-accent: var(--hover);
+  --color-accent-foreground: var(--text);
+  --color-destructive: var(--danger);
+  --color-destructive-foreground: var(--bg);
+  --color-border: var(--line);
+  --color-input: var(--line);
+  --color-ring: var(--gold);
+  --color-gold: var(--gold);
+  --color-link: var(--accent);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-badge: var(--badge-bg);
+  --color-field: var(--field-bg);
+  --color-field-foreground: var(--field-text);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: var(--radius-lg);
+  --shadow-sm: var(--shadow);
+  --shadow-md: var(--elevation-2);
+  --shadow-lg: var(--elevation-3);
+  --shadow-focus: var(--focus-ring);
+  --font-sans: var(--font);
+  --font-mono: var(--mono);
+  --ease-bc: var(--ease);
+  --default-transition-duration: var(--dur-base);
+  --default-transition-timing-function: var(--ease);
+}

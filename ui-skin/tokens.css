@@ -1,0 +1,78 @@
+@font-face { font-family: "BC Sans"; font-weight: 400; font-style: normal; font-display: swap; src: url("/skin/fonts/BCSans-Regular.woff2") format("woff2"); }
+@font-face { font-family: "BC Sans"; font-weight: 700; font-style: normal; font-display: swap; src: url("/skin/fonts/BCSans-Bold.woff2") format("woff2"); }
+:root {
+  color-scheme: dark;
+  --bg: #123a66;
+  --surface: #164277;
+  --field-bg: rgba(255,255,255,.5);
+  --field-text: #0b1f33;
+  --field-ph: rgba(0,0,0,.55);
+  --field-shadow: inset 0 1px 3px rgba(0,0,0,.35);
+  --field-bg-hover: rgba(255,255,255,.6);
+  --raised: #1b4d87;
+  --text: #f4f7fb;
+  --muted: #c3d4e8;
+  --line: #3a68a0;
+  --accent: #9cc9f5;
+  --gold: #fcba19;
+  --success: #86efac;
+  --danger: #fca5a5;
+  --warning: #fcd34d;
+  --badge-bg: #1b4d87;
+  --radius: 8px;
+  --radius-lg: 12px;
+  --ring: #4a7bab;
+  --primary: #fafafa;
+  --primary-text: #18181b;
+  --shadow: 0 1px 2px #0000004d;
+  --font: "BC Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif, "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji";
+  --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --on-gold: #0b1f33;
+  --hover: rgba(255,255,255,.08);
+  --focus-ring: 0 0 0 3px rgba(252,186,25,.55);
+  --elevation-2: 0 4px 12px rgba(0,0,0,.35);
+  --elevation-3: 0 12px 32px rgba(0,0,0,.45);
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --dur-slow: 360ms;
+  --ease: cubic-bezier(.2,.7,.2,1);
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #fafafa;
+  --surface: #ffffff;
+  --field-bg: #ffffff;
+  --field-text: var(--text);
+  --field-ph: var(--muted);
+  --field-shadow: inset 0 1px 2px rgba(0,0,0,.08);
+  --field-bg-hover: #ffffff;
+  --raised: #f4f4f5;
+  --text: #09090b;
+  --muted: #52525b;
+  --line: #e4e4e7;
+  --accent: #1d4ed8;
+  --success: #166534;
+  --danger: #b91c1c;
+  --warning: #854d0e;
+  --badge-bg: #f4f4f5;
+  --ring: #a1a1aa;
+  --primary: #18181b;
+  --primary-text: #fafafa;
+  --shadow: 0 1px 2px #0000000d;
+  --hover: rgba(0,0,0,.05);
+  --focus-ring: 0 0 0 3px rgba(29,78,216,.45);
+  --elevation-2: 0 4px 12px rgba(0,0,0,.1);
+  --elevation-3: 0 12px 32px rgba(0,0,0,.16);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.6 var(--font); -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); text-underline-offset: .2em; }
+h1, h2, h3 { font-weight: 600; }
+p { margin: 0 0 .9rem; }
+.muted, .note { color: var(--muted); }
+.ok { color: var(--success); }
+.bad { color: var(--danger); }
+.mono { font-family: var(--mono); font-size: .8rem; }
+[hidden] { display: none !important; }
+.skip-link { position: absolute; top: -100px; left: 1rem; z-index: 3; background: var(--surface); padding: 1rem; }
+.skip-link:focus { top: 1rem; }

@@ -1,0 +1,33 @@
+@font-face{font-family:'BC Sans';font-weight:400;font-display:swap;src:url(data:font/woff2;base64,__FONT400__) format('woff2')}
+@font-face{font-family:'BC Sans';font-weight:700;font-display:swap;src:url(data:font/woff2;base64,__FONT700__) format('woff2')}:root,[data-theme="light"]{
+  --bg:#FAF9F8; --grid:transparent; --canvas-dot:rgba(1,51,102,.10);
+  --panel:#FFFFFF; --panel-border:#D8D8D8; --lane-fill:#F1F8FE; --lane-stroke:#A8D0FB; --mask:#FFFFFF;
+  --text:#2D2D2D; --text-muted:#474543; --text-dim:#9F9D9C; --text-faint:#605E5C;
+  --arrow:#255A90; --arrow-emphasis:#013366;
+  --frontend-fill:#D8EAFD;  --frontend-stroke:#3470B1;
+  --backend-fill:#C1DDFC;   --backend-stroke:#013366;
+  --database-fill:#F1F8FE;  --database-stroke:#1E5189;
+  --cloud-fill:#FEF0D8;     --cloud-stroke:#B07F00;
+  --security-fill:#F4E1E2;  --security-stroke:#CE3E39;
+  --messagebus-fill:#FDE9C4;--messagebus-stroke:#B07F00;
+  --external-fill:#F3F2F1;  --external-stroke:#605E5C;
+  --toolbar-bg:#FFFFFF; --toolbar-border:#D8D8D8; --toolbar-text:#013366;
+  --toolbar-hover:#F1F8FE; --toolbar-menu-bg:#FFFFFF;
+}
+[data-theme="dark"]{
+  --bg:#01264C; --grid:transparent; --canvas-dot:rgba(168,208,251,.14);
+  --panel:#013366; --panel-border:#1E5189; --lane-fill:rgba(1,51,102,.55); --lane-stroke:#3470B1; --mask:#013366;
+  --text:#FFFFFF; --text-muted:#ECEAE8; --text-dim:#9F9D9C; --text-faint:#C6C5C3;
+  --arrow:#91C4FA; --arrow-emphasis:#FCBA19;
+  --frontend-fill:rgba(52,112,177,.45);  --frontend-stroke:#7AB8F9;
+  --backend-fill:rgba(30,81,137,.6);     --backend-stroke:#A8D0FB;
+  --database-fill:rgba(1,38,76,.7);      --database-stroke:#5595D9;
+  --cloud-fill:rgba(252,186,25,.18);     --cloud-stroke:#FCBA19;
+  --security-fill:rgba(206,62,57,.28);   --security-stroke:#F4A3A0;
+  --messagebus-fill:rgba(252,186,25,.14);--messagebus-stroke:#F8BA47;
+  --external-fill:rgba(236,234,232,.10); --external-stroke:#C6C5C3;
+  --toolbar-bg:#013366; --toolbar-border:#3470B1; --toolbar-text:#FFFFFF;
+  --toolbar-hover:#1E5189; --toolbar-menu-bg:#013366;
+}
+html,body,svg text,button,input,select,textarea{font-family:'BC Sans',Arial,sans-serif !important}body::before{content:'';position:fixed;top:0;left:0;right:0;height:5px;background:#FCBA19;z-index:9999;pointer-events:none}
+</style><script>try{localStorage.getItem("a")}catch(e){var m={"archify-theme":"dark","archify-motion":"live"};Object.defineProperty(window,"localStorage",{value:{getItem:function(k){return k in m?m[k]:null},setItem:function(k,v){m[k]=String(v)},removeItem:function(k){delete m[k]}}})}</script><style>

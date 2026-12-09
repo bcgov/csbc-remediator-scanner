@@ -1,0 +1,41 @@
+{
+  "schema_version": 3,
+  "diagram_type": "lifecycle",
+  "meta": {
+    "title": "Finding evidence and recheck outcomes",
+    "output": "brief/diagrams/interactive/06-state-finding.html",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "repository": {"url": "https://github.com/bcgov/csbc-remediator-scanner-bcgov", "revision": "ccee30cebf11394dab0308d9c2eccd87089ce403", "link_mode": "local-only"}
+  },
+  "mainPath": ["hypothesis", "confirmed", "merge", "rechecked", "fixed"],
+  "states": [
+    {"id": "hypothesis", "type": "start", "label": "Hypothesis", "sublabel": "00: scoped evidence", "sources": [{"path": "pipeline/00_discover/CONTEXT.md", "line": 52, "end_line": 63}]},
+    {"id": "confirmed", "type": "active", "label": "Confirmed", "sublabel": "Sufficient evidence", "sources": [{"path": "pipeline/00_discover/CONTEXT.md", "line": 57, "end_line": 61}, {"path": "CONTEXT.md", "line": 1, "end_line": 25}]},
+    {"id": "merge", "type": "waiting", "label": "Human merge", "sublabel": "After verified 01-05", "sources": [{"path": "pipeline/05_patch/CONTEXT.md", "line": 19, "end_line": 34}]},
+    {"id": "rechecked", "type": "decision", "label": "Rechecked", "sublabel": "06: original finding", "sources": [{"path": "pipeline/06_recheck/CONTEXT.md", "line": 18, "end_line": 25}]},
+    {"id": "fixed", "type": "success", "label": "Fixed", "sublabel": "Original issue addressed", "sources": [{"path": "governance/rules.md", "line": 83, "end_line": 88}, {"path": "pipeline/06_recheck/CONTEXT.md", "line": 31, "end_line": 37}]},
+    {"id": "disproved", "type": "neutral", "label": "Disproved", "sublabel": "Record the reason", "sources": [{"path": "pipeline/00_discover/CONTEXT.md", "line": 62, "end_line": 63}]},
+    {"id": "inconclusive", "type": "neutral", "label": "Inconclusive", "sublabel": "Evidence cannot confirm", "sources": [{"path": "pipeline/00_discover/CONTEXT.md", "line": 52, "end_line": 63}]},
+    {"id": "not-tested", "type": "neutral", "label": "Not tested", "sublabel": "No specific approval", "sources": [{"path": "pipeline/00_discover/CONTEXT.md", "line": 52, "end_line": 54}]},
+    {"id": "partial", "type": "waiting", "label": "Partial", "sublabel": "Some original scope remains", "sources": [{"path": "governance/rules.md", "line": 83, "end_line": 88}, {"path": "pipeline/06_recheck/CONTEXT.md", "line": 21, "end_line": 22}]},
+    {"id": "not-fixed", "type": "failure", "label": "Not fixed", "sublabel": "Original issue remains", "sources": [{"path": "pipeline/06_recheck/CONTEXT.md", "line": 21, "end_line": 22}]}
+  ],
+  "transitions": [
+    {"id": "confirm", "from": "hypothesis", "to": "confirmed", "label": "proved"},
+    {"id": "patch-ready", "from": "confirmed", "to": "merge", "label": "ready"},
+    {"id": "merged", "from": "merge", "to": "rechecked", "label": "merged", "variant": "security"},
+    {"id": "fixed-outcome", "from": "rechecked", "to": "fixed", "label": "fixed"},
+    {"id": "disprove", "from": "hypothesis", "to": "disproved", "label": "disproved"},
+    {"id": "uncertain", "from": "hypothesis", "to": "inconclusive", "label": "insufficient"},
+    {"id": "untested", "from": "hypothesis", "to": "not-tested", "label": "not approved"},
+    {"id": "partial-outcome", "from": "rechecked", "to": "partial", "label": "scope remains"},
+    {"id": "failed-outcome", "from": "rechecked", "to": "not-fixed", "label": "issue remains"}
+  ],
+  "cards": [
+    {"dot": "amber", "title": "Confirmed to human merge", "items": ["Triage, spec, plan, synthetic data and patch run in order before this transition.", "Required inputs and checks must be verified; human acceptance can remain pending.", "External publication needs explicit permission. A person must merge before recheck."]},
+    {"dot": "rose", "title": "Do not overstate resolution", "items": ["Judge the original finding, not only a narrower spec.", "Accepted gaps require explicit owner decisions; a narrower fix counts as partial.", "Evidence-only or documentation-only edits never count as a fix."]},
+    {"dot": "cyan", "title": "Finding state is not ICM", "items": ["Fixed, partial and not-fixed classify findings. They are not the PPT's general workflow states.", "Merge and a completed lifecycle event do not imply owner acceptance.", "These are conceptual contract states, not an implemented state machine."]},
+    {"dot": "amber", "title": "Local lifecycle-hook extension", "items": ["stage_enter / stage_exit report stage activity. They do not move a finding between these states.", "Owner approval stays pending in hook events, including completed exits.", "The local hooks and 07_report extension are not attributed to the pinned ccee30c revision."]}
+  ]
+}

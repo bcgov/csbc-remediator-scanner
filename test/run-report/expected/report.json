@@ -1,0 +1,171 @@
+{
+  "actor": "fixture-operator",
+  "app": "synthetic-lab",
+  "approvals": [
+    {
+      "kind": "lab-approval",
+      "placeholder": true
+    }
+  ],
+  "evidence": {
+    "digest": "4c3cd3a7676c34f9b8e4154a93d72e7bcfc836cfb301d5f4bcdedeef046de1cb",
+    "files": [
+      {
+        "bytes": 227,
+        "path": "results/bad-control.json",
+        "sha256": "8d9ddc05edab99779134dcc21918c709d39272ef5daf02ef8e9f2d403ca68f49"
+      },
+      {
+        "bytes": 221,
+        "path": "results/baseline.json",
+        "sha256": "f4607a01ecbc7edcea4da3cc23ec94eb52007f9437744aaa4f0b56c5489012f6"
+      },
+      {
+        "bytes": 227,
+        "path": "results/candidate.json",
+        "sha256": "f3fc5f77b1c03957abf95faeceba33ae97a259b0ccd82771a9d561f2ce941f24"
+      },
+      {
+        "bytes": 224,
+        "path": "results/offscope.json",
+        "sha256": "75d0daed00dcf9d1248fad11975ed7662198b226a18ce94997b4b54e8c08e080"
+      },
+      {
+        "bytes": 224,
+        "path": "results/redirect.json",
+        "sha256": "ad0ffcfce03436e3039c35e6898e65f278d20ce1de297e442b10d84954721dcf"
+      }
+    ]
+  },
+  "findings": [
+    {
+      "anchors": [
+        "app/routes.py#L10"
+      ],
+      "evidence_files": [
+        "results/baseline.json"
+      ],
+      "id": "VULN-001",
+      "severity": "not recorded",
+      "state": "candidate",
+      "title": "Synthetic reflected input finding"
+    }
+  ],
+  "finished_at": "2026-11-16T18:35:00Z",
+  "heading": "Run results for synthetic-lab at revision aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "kind": "csbc-remediator-scanner.run-report",
+  "limits": [
+    "Approvals marked as placeholder are placeholder values. They are not attestations and not real authorization.",
+    "This report is not an assessment verdict, an attestation or an owner approval.",
+    "This report is not an OWASP or CWE certification. It does not state that any scanner ran, except for the tools that have a scenario in the table above.",
+    "A tool signal or a candidate is not a confirmed finding."
+  ],
+  "md_sha256": "409634d0bada306885c4209035e2c01ce163b51b1dd274802c2236e628002f1e",
+  "not_run": [
+    {
+      "item": "application demo",
+      "reason": "The required repository is not accessible to the operator."
+    }
+  ],
+  "overall": {
+    "banner": "confirmed",
+    "banner_text": "Confirmed fixture result present: 1 scenario(s) confirmed. A fixture result is not an assessment verdict. Also: 1 not reproduced, 3 inconclusive, 1 finding(s) still candidate or triaged. 1 item(s) were not run; see the Not run list. Approvals on this run are placeholders, not authorization.",
+    "finding_counts": {
+      "candidate": 1,
+      "confirmed": 0,
+      "fixed": 0,
+      "rejected": 0,
+      "triaged": 0
+    },
+    "mismatches": 0,
+    "not_run": 1,
+    "scenario_counts": {
+      "blocked": 0,
+      "confirmed": 1,
+      "inconclusive": 3,
+      "not_reproduced": 1
+    }
+  },
+  "remaining": [
+    {
+      "optional": false,
+      "text": "Application demo output from the repository owner"
+    },
+    {
+      "optional": true,
+      "text": "Follow-up items for the next pull request"
+    }
+  ],
+  "report_digest": "5cacdf32613c9a983655af23dd44522c538098c4732d54b286ea560b060d3c3a",
+  "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "run": "fixture-run-1",
+  "scenarios": [
+    {
+      "expected": "confirmed",
+      "match": true,
+      "name": "baseline",
+      "note": null,
+      "reason_code": null,
+      "result_file": "results/baseline.json",
+      "status": "confirmed",
+      "target": null,
+      "tool": "synthetic-browser"
+    },
+    {
+      "expected": "not_reproduced",
+      "match": true,
+      "name": "candidate",
+      "note": null,
+      "reason_code": null,
+      "result_file": "results/candidate.json",
+      "status": "not_reproduced",
+      "target": null,
+      "tool": "synthetic-browser"
+    },
+    {
+      "expected": "inconclusive",
+      "match": true,
+      "name": "offscope",
+      "note": null,
+      "reason_code": null,
+      "result_file": "results/offscope.json",
+      "status": "inconclusive",
+      "target": null,
+      "tool": "synthetic-browser"
+    },
+    {
+      "expected": "inconclusive",
+      "match": true,
+      "name": "bad-control",
+      "note": null,
+      "reason_code": null,
+      "result_file": "results/bad-control.json",
+      "status": "inconclusive",
+      "target": null,
+      "tool": "synthetic-browser"
+    },
+    {
+      "expected": "inconclusive",
+      "match": true,
+      "name": "redirect",
+      "note": "redirect cannot produce a passing verdict",
+      "reason_code": "out_of_scope_request",
+      "result_file": "results/redirect.json",
+      "status": "inconclusive",
+      "target": null,
+      "tool": "synthetic-browser"
+    }
+  ],
+  "schema_version": 1,
+  "started_at": "2026-11-16T18:30:00Z",
+  "tool_runs": [
+    {
+      "command": "test/verification-pilot/run_browser_demo.sh",
+      "exit_code": 0,
+      "tool": "synthetic-browser"
+    }
+  ],
+  "tools": [
+    "synthetic-browser"
+  ]
+}

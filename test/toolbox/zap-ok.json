@@ -1,0 +1,29 @@
+{
+  "@programName": "ZAP",
+  "@version": "2.15.0",
+  "site": [
+    {
+      "@name": "http://localhost:8080",
+      "@host": "localhost",
+      "@port": "8080",
+      "@ssl": "false",
+      "alerts": [
+        {
+          "pluginid": "10020",
+          "alertRef": "10020-1",
+          "alert": "Missing Anti-clickjacking Header",
+          "name": "Missing Anti-clickjacking Header",
+          "riskcode": "2",
+          "confidence": "2",
+          "riskdesc": "Medium (Medium)",
+          "desc": "Synthetic description.",
+          "count": "1",
+          "cweid": "1021",
+          "instances": [
+            {"uri": "http://localhost:8080/", "method": "GET", "param": "x-frame-options"}
+          ]
+        }
+      ]
+    }
+  ]
+}

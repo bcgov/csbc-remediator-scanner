@@ -1,0 +1,11 @@
+# Development pilot; update this digest through the image maintenance process.
+FROM python:3.12-slim@sha256:4840d514c583a4d3d8cad3940e68dee6f0f6f3635c12fcd0a3d74c21a5b93a54
+
+WORKDIR /app
+COPY verification/__init__.py /app/verification/
+COPY tools/verification/ /app/tools/verification/
+COPY tools/recon.sh tools/observe.sh /app/tools/
+RUN sed -i 's/\r$//' /app/tools/recon.sh /app/tools/observe.sh
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PATH=/usr/local/bin:/usr/bin:/bin
+USER 65532:65532
+ENTRYPOINT ["python3", "-m", "verification.cli"]

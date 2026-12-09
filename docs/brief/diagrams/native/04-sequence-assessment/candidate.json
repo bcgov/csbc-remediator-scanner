@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Assessment contract sequence and human gates",
+    "output": "brief/diagrams/interactive/04-sequence-mode-b.html",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "repository": {"url": "https://github.com/bcgov/csbc-remediator-scanner-bcgov", "revision": "ccee30cebf11394dab0308d9c2eccd87089ce403", "link_mode": "local-only"}
+  },
+  "participants": [
+    {"id": "owner", "type": "external", "label": "Operator / owner", "sublabel": "human decisions", "sources": [{"path": "pipeline/00_discover/CONTEXT.md", "line": 22, "end_line": 32}, {"path": "pipeline/05_patch/CONTEXT.md", "line": 28, "end_line": 34}]},
+    {"id": "agent", "type": "backend", "label": "Agent", "sublabel": "reads contracts", "sources": [{"path": "CONTEXT.md", "line": 15, "end_line": 25}, {"path": "pipeline/00_discover/CONTEXT.md", "line": 28, "end_line": 46}, {"path": "pipeline/00_discover/CONTEXT.md", "line": 57, "end_line": 86}]},
+    {"id": "target", "type": "external", "label": "Running target", "sublabel": "default mode", "sources": [{"path": "pipeline/00_discover/CONTEXT.md", "line": 28, "end_line": 42}]},
+    {"id": "source", "type": "external", "label": "Selected source", "sublabel": "explicit source-only", "sources": [{"path": "pipeline/00_discover/CONTEXT.md", "line": 43, "end_line": 51}]},
+    {"id": "records", "type": "database", "label": "Stage records", "sublabel": "evidence and limits", "sources": [{"path": "pipeline/00_discover/CONTEXT.md", "line": 57, "end_line": 71}, {"path": "CONTEXT.md", "line": 20, "end_line": 34}]}
+  ],
+  "messages": [
+    {"id": "scope", "from": "owner", "to": "agent", "y": 175, "label": "select mode; approve exact scope", "variant": "security", "note": "Named owner, data, routes, methods and limits. Missing facts stop access."},
+    {"id": "recon", "from": "agent", "to": "target", "y": 265, "label": "running: bounded connectivity + recon", "note": "Read-only host reconnaissance first. This branch does not authorize active tests."},
+    {"id": "source-read", "from": "agent", "to": "source", "y": 355, "label": "alternative: explicit source-only read", "note": "Only the selected repository and revision. No application endpoints or dynamic tests."},
+    {"id": "ask-test", "from": "agent", "to": "owner", "y": 445, "label": "request specific active-test approval", "variant": "security"},
+    {"id": "test-approval", "from": "owner", "to": "agent", "y": 485, "label": "approve named test and exact scope", "variant": "security", "note": "Infrastructure, credentials and state changes require separate authorization."},
+    {"id": "evidence", "from": "agent", "to": "records", "y": 575, "label": "record evidence and verified handoff"},
+    {"id": "verified", "from": "records", "to": "agent", "y": 615, "label": "00-05 readiness; acceptance pending", "variant": "return", "note": "This is a prescribed contract sequence, not an observed runtime call trace."},
+    {"id": "merge", "from": "owner", "to": "agent", "y": 705, "label": "human merge required before 06", "variant": "security"},
+    {"id": "recheck", "from": "agent", "to": "records", "y": 745, "label": "06: judge original finding and limits", "note": "Merge is not owner acceptance. Uncommitted stage 07 is excluded from this pinned view."}
+  ],
+  "cards": [
+    {"dot": "cyan", "title": "Authority", "items": ["agentic.py starts a provider; it does not run or advance stages.", "The agent follows pipeline instructions; scripts supply bounded capabilities.", "Local provider mode is chat only with no tool execution."]},
+    {"dot": "rose", "title": "Coverage", "items": ["Mode branches are alternatives, not permissions for a combined assessment.", "No tests, merges or acceptance occurred while creating this diagram."]},
+    {"dot": "amber", "title": "Optional local observations", "items": ["In the working tree, the caller can invoke stage_enter before its selected stage and stage_exit after its outcome.", "Both append lifecycle metadata through the recorder. They are not automatic calls in this pinned sequence.", "Local 07_report follows owner acceptance of 06. Hooks and reporting remain outside ccee30c source evidence."]}
+  ]
+}

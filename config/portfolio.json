@@ -1,0 +1,210 @@
+{
+  "sources": [
+    {
+      "id": "local_docker",
+      "label": "Local Docker",
+      "enabled": true
+    },
+    {
+      "id": "openshift",
+      "label": "OpenShift (OC)",
+      "enabled": true
+    }
+  ],
+  "apps": [
+    {
+      "id": "synthetic-lab",
+      "name": "Synthetic lab",
+      "source": "local_docker",
+      "lab_container": "csbc-lab-synthetic",
+      "scannable": true,
+      "mode": "lab",
+      "active_scan": true,
+      "auto_reset": true,
+      "data_class": "synthetic"
+    },
+    {
+      "id": "example-api",
+      "name": "Example API",
+      "source": "local_docker",
+      "scannable": true,
+      "lab_container": "example-api-live",
+      "mode": "owned_local",
+      "active_scan": true,
+      "auto_reset": true,
+      "data_class": "synthetic",
+      "scan_candidate_routes": [
+        {
+          "path": "/api/v1/meta/info",
+          "note": "returns 200 JSON; ideal 2xx control"
+        },
+        {
+          "path": "/api/v1/items",
+          "note": "returns 405 to GET"
+        }
+      ],
+      "subject": {
+        "repository": "example-org/api-demo",
+        "issue": 1
+      },
+      "remediation": {
+        "repo": "example-org/api-demo",
+        "base": "main",
+        "path": "src/example_api",
+        "fixed_lab": "example-api-fixed",
+        "fixed_container": "example-api-live-fixed",
+        "fixed_port": 5001,
+        "compose": "test/example-api-fixed"
+      }
+    },
+    {
+      "id": "example-service",
+      "name": "Example service API",
+      "source": "local_docker",
+      "scannable": true,
+      "lab_container": "example-service-api",
+      "mode": "owned_local",
+      "active_scan": true,
+      "auto_reset": false,
+      "data_class": "synthetic",
+      "scan_candidate_routes": [
+        {"path": "/api/users/current", "note": "returns 200 with the lab login (the scanner logs in)"},
+        {"path": "/api/items", "note": "swagger GET; 200 with the lab login (the scanner logs in)"},
+        {"path": "/api/version", "note": "swagger GET; 200 with the lab login (the scanner logs in)"}
+      ],
+      "openapi_path": "/swagger/v1/swagger.json",
+      "auth": {
+        "token_url": "http://127.0.0.1:18091/realms/example/protocol/openid-connect/token",
+        "client_id": "example-lab",
+        "username": "11111111-1111-1111-1111-111111111111@example",
+        "password_file": "~/.config/csbc-remediator-scanner/example-lab-user.password"
+      },
+      "source_scope": {
+        "path": "~/projects/example-service-src",
+        "image_archive": "ops/tools-data/images/example-service-api.tar"
+      }
+    },
+    {
+      "id": "example-service-fixed",
+      "name": "Example service API (fixed lab copy)",
+      "source": "local_docker",
+      "scannable": true,
+      "lab_container": "example-service-api-fixed",
+      "mode": "owned_local",
+      "active_scan": true,
+      "auto_reset": false,
+      "data_class": "synthetic",
+      "scan_candidate_routes": [
+        {"path": "/api/version", "note": "swagger GET; 200 with the lab login (the scanner logs in)"}
+      ],
+      "openapi_path": "/swagger/v1/swagger.json",
+      "auth": {
+        "token_url": "http://127.0.0.1:18091/realms/example/protocol/openid-connect/token",
+        "client_id": "example-lab",
+        "username": "11111111-1111-1111-1111-111111111111@example",
+        "password_file": "~/.config/csbc-remediator-scanner/example-lab-user.password"
+      },
+      "subject": {"repository": "example-org/api-demo", "issue": 1}
+    },
+    {
+      "id": "example-api-fixed",
+      "name": "Example API (fixed lab copy)",
+      "source": "local_docker",
+      "scannable": true,
+      "lab_container": "example-api-live-fixed",
+      "mode": "owned_local",
+      "active_scan": true,
+      "auto_reset": false,
+      "data_class": "synthetic",
+      "scan_candidate_routes": [
+        {
+          "path": "/api/v1/meta/info",
+          "note": "returns 200 JSON; ideal 2xx control"
+        }
+      ],
+      "subject": {
+        "repository": "example-org/api-demo",
+        "issue": 1
+      }
+    },
+    {
+      "id": "oc-example-api",
+      "same_app_as": "example-api",
+      "name": "example-api (OC)",
+      "source": "openshift",
+      "namespace": "ns-example-dev",
+      "service": "example-api",
+      "port": 8080,
+      "scannable": true,
+      "mode": "oc_tunnel",
+      "active_scan": true,
+      "data_class": "internal",
+      "oc_tunnel": {
+        "namespace": "ns-example-dev",
+        "service": "example-api",
+        "local_port": 18080
+      }
+    },
+    {
+      "id": "oc-example-backend",
+      "name": "example-backend (OC)",
+      "source": "openshift",
+      "namespace": "ns-example-dev",
+      "service": "example-backend",
+      "port": 8100,
+      "scannable": true,
+      "mode": "oc_tunnel",
+      "active_scan": true,
+      "data_class": "internal",
+      "oc_tunnel": {"namespace": "ns-example-dev", "service": "example-backend", "local_port": 18081}
+    },
+    {
+      "id": "oc-example-gateway",
+      "name": "example-gateway (OC)",
+      "source": "openshift",
+      "namespace": "ns-example-dev",
+      "service": "example-gateway",
+      "port": 8080,
+      "scannable": true,
+      "mode": "oc_tunnel",
+      "active_scan": true,
+      "data_class": "internal",
+      "oc_tunnel": {"namespace": "ns-example-dev", "service": "example-gateway", "local_port": 18082}
+    },
+    {
+      "id": "oc-example-service",
+      "same_app_as": "example-service",
+      "name": "Example service API (OC)",
+      "source": "openshift",
+      "namespace": "ns-example-dev",
+      "service": "example-service-api",
+      "port": 8080,
+      "scannable": true,
+      "mode": "oc_tunnel",
+      "active_scan": true,
+      "data_class": "internal",
+      "oc_tunnel": {"namespace": "ns-example-dev", "service": "example-service-api", "local_port": 18089},
+      "source_scope": {"path": "~/projects/example-service-src", "image_archive": "ops/tools-data/images/example-service-api.tar"},
+      "openapi_path": "/swagger/v1/swagger.json",
+      "auth": {
+        "token_url": "http://127.0.0.1:18090/realms/example/protocol/openid-connect/token",
+        "client_id": "example-lab",
+        "username": "11111111-1111-1111-1111-111111111111@example",
+        "password_file": "~/.config/csbc-remediator-scanner/example-lab-user.password"
+      }
+    },
+    {
+      "id": "oc-example-frontend",
+      "name": "example-frontend (OC)",
+      "source": "openshift",
+      "namespace": "ns-example-dev",
+      "service": "example-frontend",
+      "port": 11000,
+      "scannable": false,
+      "mode": "real",
+      "active_scan": false,
+      "data_class": "unknown",
+      "url": "https://example-frontend-ns-example-dev.apps.cluster.example.com"
+    }
+  ]
+}

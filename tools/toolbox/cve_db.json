@@ -1,0 +1,17 @@
+[
+  {"product": "nginx", "fixed": "1.20.1", "cve": "CVE-2021-23017", "severity": "high"},
+  {"product": "nginx", "fixed": "1.25.2", "cve": "CVE-2023-44487", "severity": "high"},
+  {"product": "apache", "fixed": "2.4.52", "cve": "CVE-2021-44790", "severity": "critical"},
+  {"product": "apache", "fixed": "2.4.51", "cve": "CVE-2021-41773", "severity": "critical"},
+  {"product": "php", "fixed": "8.1.0", "cve": "CVE-2021-21708", "severity": "high"},
+  {"product": "express", "fixed": "4.19.2", "cve": "CVE-2024-29041", "severity": "medium"},
+  {"product": "jquery", "fixed": "3.5.0", "cve": "CVE-2020-11022", "severity": "medium"},
+  {"product": "jquery", "fixed": "3.4.0", "cve": "CVE-2019-11358", "severity": "medium"},
+  {"product": "bootstrap", "fixed": "3.4.1", "cve": "CVE-2019-8331", "severity": "medium"},
+  {"product": "angularjs", "fixed": "1.8.0", "cve": "CVE-2020-7676", "severity": "medium"},
+  {"product": "gunicorn", "fixed": "22.0.0", "cve": "CVE-2024-1135", "severity": "high"},
+  {"product": "werkzeug", "fixed": "2.2.3", "cve": "CVE-2023-25577", "severity": "high"},
+  {"product": "werkzeug", "fixed": "3.0.3", "cve": "CVE-2024-34069", "severity": "high"},
+  {"product": "flask", "fixed": "2.2.5", "cve": "CVE-2023-30861", "severity": "high"},
+  {"product": "lodash", "fixed": "4.17.21", "cve": "CVE-2021-23337", "severity": "high"}
+]

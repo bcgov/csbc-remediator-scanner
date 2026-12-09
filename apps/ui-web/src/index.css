@@ -1,0 +1,15 @@
+@import "tailwindcss";
+@import "../../../ui-skin/tailwind-theme.css";
+
+body {
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+}
+
+.theme-fade, .theme-fade * { transition: background-color .35s, color .35s, border-color .35s; }
+
+.glass { background: color-mix(in srgb, var(--color-card) 62%, transparent); backdrop-filter: blur(14px) saturate(1.2); border-color: color-mix(in srgb, var(--color-foreground) 16%, transparent); }
+.glass-hover { transition: box-shadow .25s, border-color .25s; }
+.glass-hover:hover { box-shadow: 0 0 22px color-mix(in srgb, var(--color-gold) 28%, transparent); border-color: color-mix(in srgb, var(--color-gold) 55%, transparent); }

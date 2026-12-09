@@ -1,0 +1,601 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "CSBC Remediator Scanner: the five layers",
+    "output": "brief/diagrams/native/layers-map.html",
+    "locale": "en",
+    "quality_profile": "standard"
+  },
+  "components": [
+    {
+      "id": "admin",
+      "type": "external",
+      "label": "Owner / admin",
+      "sublabel": "Accepts and approves",
+      "pos": [
+        80,
+        40
+      ],
+      "size": [
+        140,
+        68
+      ]
+    },
+    {
+      "id": "adminweb",
+      "type": "external",
+      "label": "Admin web page",
+      "sublabel": "A panel per layer",
+      "tag": "mock, not built",
+      "pos": [
+        80,
+        150
+      ],
+      "size": [
+        140,
+        68
+      ]
+    },
+    {
+      "id": "enduser",
+      "type": "external",
+      "label": "End user",
+      "sublabel": "Uses the launch screen",
+      "pos": [
+        80,
+        260
+      ],
+      "size": [
+        140,
+        68
+      ]
+    },
+    {
+      "id": "launch",
+      "type": "frontend",
+      "label": "Launch screen",
+      "sublabel": "Source, app, name",
+      "tag": "disclosure tick required",
+      "pos": [
+        80,
+        370
+      ],
+      "size": [
+        140,
+        68
+      ]
+    },
+    {
+      "id": "engine",
+      "type": "backend",
+      "label": "Engine",
+      "sublabel": "Event loop",
+      "tag": "built-in prompts",
+      "pos": [
+        340,
+        150
+      ],
+      "size": [
+        150,
+        268
+      ]
+    },
+    {
+      "id": "kernel",
+      "type": "backend",
+      "label": "Kernel",
+      "sublabel": "Checks and hooks",
+      "pos": [
+        340,
+        450
+      ],
+      "size": [
+        150,
+        68
+      ]
+    },
+    {
+      "id": "graphs",
+      "type": "database",
+      "label": "Dual graph",
+      "sublabel": "Assets + exploration",
+      "pos": [
+        340,
+        630
+      ],
+      "size": [
+        150,
+        68
+      ]
+    },
+    {
+      "id": "versions",
+      "type": "database",
+      "label": "Accepted versions",
+      "sublabel": "config/layer-versions.json",
+      "tag": "12 files accepted",
+      "pos": [
+        630,
+        40
+      ],
+      "size": [
+        190,
+        68
+      ]
+    },
+    {
+      "id": "portfolio",
+      "type": "database",
+      "label": "App portfolio",
+      "sublabel": "Feeds the Application dropdown",
+      "pos": [
+        900,
+        40
+      ],
+      "size": [
+        190,
+        68
+      ]
+    },
+    {
+      "id": "door-identity",
+      "type": "messagebus",
+      "label": "Identity proxy",
+      "sublabel": "Door: observe mode",
+      "tag": "wired: AGENTS.md",
+      "pos": [
+        630,
+        150
+      ],
+      "size": [
+        150,
+        68
+      ]
+    },
+    {
+      "id": "door-workflow",
+      "type": "messagebus",
+      "label": "Workflow proxy",
+      "sublabel": "Door: observe mode",
+      "tag": "wired: CONTEXT.md",
+      "pos": [
+        630,
+        250
+      ],
+      "size": [
+        150,
+        68
+      ]
+    },
+    {
+      "id": "door-knowledge",
+      "type": "messagebus",
+      "label": "Knowledge proxy",
+      "sublabel": "Door: observe mode",
+      "tag": "not wired yet",
+      "pos": [
+        630,
+        350
+      ],
+      "size": [
+        150,
+        68
+      ]
+    },
+    {
+      "id": "door-capabilities",
+      "type": "messagebus",
+      "label": "Rust toolbox gate",
+      "sublabel": "Door, then Python gate",
+      "tag": "ENFORCING",
+      "pos": [
+        630,
+        450
+      ],
+      "size": [
+        150,
+        68
+      ]
+    },
+    {
+      "id": "door-governance",
+      "type": "security",
+      "label": "Approval gate",
+      "sublabel": "Click or pre-approval",
+      "tag": "pre-approval: code live",
+      "pos": [
+        630,
+        660
+      ],
+      "size": [
+        150,
+        68
+      ]
+    },
+    {
+      "id": "layer-identity",
+      "type": "frontend",
+      "label": "Identity",
+      "sublabel": "AGENTS.md",
+      "pos": [
+        900,
+        150
+      ],
+      "size": [
+        240,
+        68
+      ]
+    },
+    {
+      "id": "layer-workflow",
+      "type": "frontend",
+      "label": "Workflow",
+      "sublabel": "pipeline/00-07 contracts, CONTEXT.md",
+      "tag": "stage_enter / stage_exit",
+      "pos": [
+        900,
+        250
+      ],
+      "size": [
+        240,
+        68
+      ]
+    },
+    {
+      "id": "layer-knowledge",
+      "type": "frontend",
+      "label": "Knowledge",
+      "sublabel": "knowledge/: app facts, decisions",
+      "tag": "not wired yet",
+      "pos": [
+        900,
+        350
+      ],
+      "size": [
+        240,
+        68
+      ]
+    },
+    {
+      "id": "layer-capabilities",
+      "type": "frontend",
+      "label": "Capabilities",
+      "sublabel": "tools/, tools.json: nmap, ZAP, proxy",
+      "tag": "before / after hooks",
+      "pos": [
+        900,
+        450
+      ],
+      "size": [
+        240,
+        68
+      ]
+    },
+    {
+      "id": "layer-governance",
+      "type": "security",
+      "label": "Governance",
+      "sublabel": "rules, change log, learning, prompts",
+      "tag": "humans-only edits",
+      "pos": [
+        900,
+        660
+      ],
+      "size": [
+        240,
+        68
+      ]
+    },
+    {
+      "id": "telemetry",
+      "type": "backend",
+      "label": "Telemetry",
+      "sublabel": "/api/metrics, read from evidence",
+      "pos": [60, 630],
+      "size": [200, 68]
+    },
+    {
+      "id": "standing",
+      "type": "security",
+      "label": "DEV standing accept",
+      "sublabel": "Banner shown, audited",
+      "pos": [900, 820],
+      "size": [240, 68]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "People and screens",
+      "wraps": [
+        "admin",
+        "adminweb",
+        "enduser",
+        "launch"
+      ],
+      "pad": 14
+    },
+    {
+      "kind": "region",
+      "label": "Agent runtime (not a layer)",
+      "wraps": [
+        "engine",
+        "kernel",
+        "graphs"
+      ],
+      "pad": 14
+    },
+    {
+      "kind": "region",
+      "label": "config/",
+      "wraps": [
+        "versions",
+        "portfolio"
+      ],
+      "pad": 14
+    },
+    {
+      "kind": "region",
+      "label": "Four layers behind a door",
+      "wraps": [
+        "door-identity",
+        "door-workflow",
+        "door-knowledge",
+        "door-capabilities",
+        "layer-identity",
+        "layer-workflow",
+        "layer-knowledge",
+        "layer-capabilities"
+      ],
+      "pad": 14
+    },
+    {
+      "kind": "region",
+      "label": "Governance: outside the door",
+      "wraps": [
+        "door-governance",
+        "layer-governance"
+      ],
+      "pad": 14
+    }
+  ],
+  "connections": [
+    {
+      "id": "user-to-launch",
+      "from": "enduser",
+      "to": "launch"
+    },
+    {
+      "id": "user-to-engine",
+      "from": "launch",
+      "to": "engine",
+      "label": "launch an app",
+      "variant": "emphasis"
+    },
+    {
+      "id": "admin-to-web",
+      "from": "admin",
+      "to": "adminweb",
+      "variant": "dashed"
+    },
+    {
+      "id": "admin-to-config",
+      "from": "admin",
+      "to": "versions",
+      "label": "accepts versions",
+      "variant": "security"
+    },
+    {
+      "id": "engine-to-identity",
+      "from": "engine",
+      "to": "door-identity",
+      "label": "launcher asks",
+      "labelDy": 15
+    },
+    {
+      "id": "engine-to-workflow",
+      "from": "engine",
+      "to": "door-workflow",
+      "label": "launcher asks",
+      "labelDy": 15
+    },
+    {
+      "id": "engine-to-knowledge",
+      "from": "engine",
+      "to": "door-knowledge",
+      "label": "not wired yet",
+      "variant": "dashed"
+    },
+    {
+      "id": "engine-to-kernel",
+      "from": "engine",
+      "to": "kernel",
+      "label": "calls a tool",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "labelDy": 24
+    },
+    {
+      "id": "engine-to-graphs",
+      "from": "engine",
+      "to": "graphs",
+      "label": "writes evidence",
+      "variant": "dashed",
+      "fromSide": "left",
+      "toSide": "left",
+      "via": [
+        [
+          310,
+          284
+        ],
+        [
+          310,
+          664
+        ]
+      ],
+      "labelDy": -22
+    },
+    {
+      "id": "versions-to-identity",
+      "from": "versions",
+      "to": "door-identity",
+      "label": "read",
+      "variant": "dashed",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "labelDy": 24
+    },
+    {
+      "id": "versions-to-workflow",
+      "from": "versions",
+      "to": "door-workflow",
+      "label": "read",
+      "variant": "dashed",
+      "fromSide": "left",
+      "toSide": "left",
+      "via": [
+        [
+          600,
+          74
+        ],
+        [
+          600,
+          284
+        ]
+      ]
+    },
+    {
+      "id": "versions-to-knowledge",
+      "from": "versions",
+      "to": "door-knowledge",
+      "label": "read",
+      "variant": "dashed",
+      "fromSide": "left",
+      "toSide": "left",
+      "via": [
+        [
+          612,
+          74
+        ],
+        [
+          612,
+          384
+        ]
+      ]
+    },
+    {
+      "id": "identity-door-to-layer",
+      "from": "door-identity",
+      "to": "layer-identity",
+      "label": "records read"
+    },
+    {
+      "id": "workflow-door-to-layer",
+      "from": "door-workflow",
+      "to": "layer-workflow",
+      "label": "records read"
+    },
+    {
+      "id": "knowledge-door-to-layer",
+      "from": "door-knowledge",
+      "to": "layer-knowledge",
+      "label": "records read"
+    },
+    {
+      "id": "gate-to-capabilities",
+      "from": "door-capabilities",
+      "to": "layer-capabilities",
+      "label": "allowed only"
+    },
+    {
+      "id": "approval-to-governance",
+      "from": "door-governance",
+      "to": "layer-governance",
+      "label": "file planned",
+      "variant": "dashed"
+    },
+    {
+      "id": "kernel-to-gate",
+      "from": "kernel",
+      "to": "door-capabilities",
+      "label": "runs tools"
+    },
+    {
+      "id": "graphs-to-telemetry",
+      "from": "graphs",
+      "to": "telemetry",
+      "label": "metrics",
+      "variant": "dashed",
+      "labelDy": 24
+    },
+    {
+      "id": "standing-to-governance",
+      "from": "standing",
+      "to": "layer-governance",
+      "label": "accepts in DEV",
+      "variant": "dashed",
+      "labelDy": -24
+    },
+    {
+      "id": "approval-to-admin",
+      "from": "door-governance",
+      "to": "admin",
+      "label": "needs approval",
+      "variant": "security",
+      "fromSide": "bottom",
+      "toSide": "left",
+      "via": [
+        [
+          705,
+          790
+        ],
+        [
+          30,
+          790
+        ],
+        [
+          30,
+          74
+        ]
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Launch screen",
+      "items": [
+        "Source: Local Docker is live; OpenShift is disabled (WIP).",
+        "App comes from the portfolio; the planner is demo or Copilot with consent.",
+        "A typed name and the disclosure tick are required; the name is recorded."
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Doors are in observe mode",
+      "items": [
+        "They record reads and do not block, unless enforcement is switched on.",
+        "Wired only for AGENTS.md and CONTEXT.md; Knowledge is not wired yet.",
+        "The launcher asks the doors; the runtime planner uses built-in text."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Governance is outside the door",
+      "items": [
+        "Only people edit Governance files.",
+        "Approval gate: a person clicks Approve, or a matching pre-approval passes.",
+        "Pre-approval: code live, governance/preapprovals.json planned."
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Graphs are evidence",
+      "items": [
+        "The asset and exploration graphs record what was found.",
+        "They are read-only for decisions."
+      ]
+    }
+  ]
+}

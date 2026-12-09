@@ -1,0 +1,130 @@
+name: Manual pilot verification
+run-name: Manual verification of PR ${{ github.event.pull_request.number }} at ${{ github.event.pull_request.head.sha }}
+
+on:
+  pull_request:
+    types: [labeled]
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Manual verification / ${{ matrix.check }}
+    if: >-
+      github.event.label.name == 'run-verification' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        check: [unit]
+    concurrency:
+      group: manual-verification-${{ github.event.pull_request.number }}-${{ matrix.check }}
+      cancel-in-progress: true
+    defaults:
+      run:
+        shell: bash
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      VERIFICATION_CHECK: ${{ matrix.check }}
+      EXPECTED_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+      PR_NUMBER: ${{ github.event.pull_request.number }}
+      EVIDENCE_DIR: ${{ github.workspace }}/.verification-evidence/${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.check }}
+    steps:
+      - name: Check out the exact PR head
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12"
+
+      - name: Prepare evidence metadata
+        if: always()
+        run: |
+          mkdir -p "$EVIDENCE_DIR"
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          metadata = {
+              "repository": os.environ["GITHUB_REPOSITORY"],
+              "pull_request": int(os.environ["PR_NUMBER"]),
+              "expected_head_sha": os.environ["EXPECTED_HEAD_SHA"],
+              "workflow_sha": os.environ["GITHUB_WORKFLOW_SHA"],
+              "check": os.environ["VERIFICATION_CHECK"],
+              "run_id": os.environ["GITHUB_RUN_ID"],
+              "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+              "limits": "Synthetic checks only; no application demo, real target or authenticated approval.",
+          }
+          (Path(os.environ["EVIDENCE_DIR"]) / "metadata.json").write_text(
+              json.dumps(metadata, indent=2) + "\n", encoding="utf-8"
+          )
+          PY
+
+      - name: Install existing unit-test dependencies
+        if: matrix.check == 'unit'
+        run: python3 -m pip --disable-pip-version-check install -r requirements.txt
+
+      - name: Run the selected check
+        id: verification
+        run: |
+          set -euo pipefail
+          actual_head="$(git rev-parse HEAD)"
+          printf '%s\n' "$actual_head" > "$EVIDENCE_DIR/checked-out-sha.txt"
+          test "$actual_head" = "$EXPECTED_HEAD_SHA"
+          case "$VERIFICATION_CHECK" in
+            unit)
+              command=(python3 -m unittest discover -s evaluation -p 'test_*.py')
+              ;;
+            *)
+              echo "Unknown verification check." >&2
+              exit 1
+              ;;
+          esac
+          { printf '%q ' "${command[@]}"; printf '\n'; } | tee "$EVIDENCE_DIR/command.txt"
+          "${command[@]}" 2>&1 | tee "$EVIDENCE_DIR/check.log"
+
+      - name: Record the actual outcome
+        if: always()
+        env:
+          CHECK_OUTCOME: ${{ steps.verification.outcome }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          root = Path(os.environ["EVIDENCE_DIR"])
+          root.mkdir(parents=True, exist_ok=True)
+          outcome = {
+              "check": os.environ["VERIFICATION_CHECK"],
+              "outcome": os.environ["CHECK_OUTCOME"],
+              "expected_head_sha": os.environ["EXPECTED_HEAD_SHA"],
+              "limits": "This outcome is not a finding verdict or authorization.",
+          }
+          (root / "outcome.json").write_text(json.dumps(outcome, indent=2) + "\n", encoding="utf-8")
+          with Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a", encoding="utf-8") as summary:
+              summary.write(
+                  f"## {outcome['check']}: {outcome['outcome']}\n\n"
+                  f"Requested PR head: `{outcome['expected_head_sha']}`\n\n"
+                  "Require success and inspect the artifact. "
+                  "Copilot, real targets and signed authorization are not tested.\n"
+              )
+          PY
+
+      - name: Upload this check's evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: verification-${{ matrix.check }}-${{ github.event.pull_request.head.sha }}-${{ github.run_attempt }}
+          path: ${{ env.EVIDENCE_DIR }}
+          if-no-files-found: error
+          retention-days: 7

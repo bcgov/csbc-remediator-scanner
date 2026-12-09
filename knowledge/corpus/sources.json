@@ -1,0 +1,72 @@
+[
+  {
+    "source": "wstg",
+    "url": "https://github.com/OWASP/wstg",
+    "version": "v4.2",
+    "commit": "dd33419e10edb22b78d89325a6c2aad9f184e3a2",
+    "license": "CC BY-SA 4.0",
+    "date": "2026-12-03",
+    "path": "ops/knowledge-corpus/wstg/v4.2",
+    "files": 284
+  },
+  {
+    "source": "ASVS",
+    "url": "https://github.com/OWASP/ASVS",
+    "version": "latest",
+    "commit": "621f8e2cce5c2eabaf626d4f3608585938fa1831",
+    "license": "CC BY-SA 4.0",
+    "date": "2026-12-03",
+    "path": "ops/knowledge-corpus/ASVS/latest",
+    "files": 487
+  },
+  {
+    "source": "Top10",
+    "url": "https://github.com/OWASP/Top10",
+    "version": "default-branch",
+    "commit": "3a31f35346c3f4e90f350395124382fa53af2afe",
+    "license": "CC BY-SA 4.0",
+    "date": "2026-12-03",
+    "path": "ops/knowledge-corpus/Top10/3a31f35346c3",
+    "files": 1140
+  },
+  {
+    "source": "API-Security",
+    "url": "https://github.com/OWASP/API-Security",
+    "version": "default-branch",
+    "commit": "33cea37b2ffde3e2e62f6b5d79a029a22a846633",
+    "license": "CC BY-SA 4.0",
+    "date": "2026-12-03",
+    "path": "ops/knowledge-corpus/API-Security/33cea37b2ffd",
+    "files": 465
+  },
+  {
+    "source": "CheatSheetSeries",
+    "url": "https://github.com/OWASP/CheatSheetSeries",
+    "version": "default-branch",
+    "commit": "96a8e7f2d5643cd0ab5a7564eec492d250eac740",
+    "license": "CC BY-SA 4.0",
+    "date": "2026-12-03",
+    "path": "ops/knowledge-corpus/CheatSheetSeries/96a8e7f2d564",
+    "files": 401
+  },
+  {
+    "source": "CWE",
+    "url": "https://cwe.mitre.org/data/xml/cwec_latest.xml.zip",
+    "version": "5.0",
+    "sha256": "47165a9593def89c69b9ef50c34d99ac68db55df8373613e85e9cc9ceecefb1d",
+    "license": "MITRE Terms of Use (https://cwe.mitre.org/about/termsofuse.html)",
+    "date": "2026-12-03",
+    "path": "ops/knowledge-corpus/CWE/5.0",
+    "files": 1
+  },
+  {
+    "source": "CAPEC",
+    "url": "https://capec.mitre.org/data/xml/capec_latest.xml",
+    "version": "3.9",
+    "sha256": "70279a2dff0cb0ad79e546adb07828335a704ad5210e047e09e986172fc9e34d",
+    "license": "MITRE Terms of Use (https://cwe.mitre.org/about/termsofuse.html)",
+    "date": "2026-12-03",
+    "path": "ops/knowledge-corpus/CAPEC/3.9",
+    "files": 1
+  }
+]

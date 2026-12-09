@@ -1,0 +1,15 @@
+# Copilot is isolated from the target verifier in a separate one-shot image.
+FROM python:3.12-slim@sha256:4840d514c583a4d3d8cad3940e68dee6f0f6f3635c12fcd0a3d74c21a5b93a54 AS copilot-download
+ARG TARGETARCH
+COPY test/verification-copilot/fetch.py /tmp/fetch.py
+RUN python3 /tmp/fetch.py "$TARGETARCH"
+
+FROM python:3.12-slim@sha256:4840d514c583a4d3d8cad3940e68dee6f0f6f3635c12fcd0a3d74c21a5b93a54
+WORKDIR /app
+COPY --from=copilot-download /tmp/copilot /usr/local/bin/copilot
+COPY --from=copilot-download /tmp/copilot-LICENSE.md /usr/share/licenses/github-copilot/LICENSE.md
+COPY verification/__init__.py verification/copilot_agent.py /app/verification/
+RUN mkdir -p /opt/copilot-cache && HOME=/tmp XDG_CACHE_HOME=/opt/copilot-cache /usr/local/bin/copilot --version && chmod -R a+rX /opt/copilot-cache
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PATH=/usr/local/bin:/usr/bin:/bin
+USER 65532:65532
+ENTRYPOINT ["python3", "-m", "verification.copilot_agent"]

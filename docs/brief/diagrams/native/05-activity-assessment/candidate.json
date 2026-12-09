@@ -1,0 +1,47 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Assessment activity and verified handoffs",
+    "output": "brief/diagrams/interactive/05-activity-assessment.html",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "repository": {"url": "https://github.com/bcgov/csbc-remediator-scanner-bcgov", "revision": "ccee30cebf11394dab0308d9c2eccd87089ce403", "link_mode": "local-only"}
+  },
+  "lanes": [
+    {"id": "scope", "label": "Scope and agent preflight"},
+    {"id": "running", "label": "Running application (default)"},
+    {"id": "source", "label": "Source-only (explicit alternative)"},
+    {"id": "handoff", "label": "Evidence, verified handoff and human merge"}
+  ],
+  "mainPath": ["scope", "mode", "host", "recon", "records", "stages", "merge", "recheck"],
+  "nodes": [
+    {"id": "scope", "lane": "scope", "col": 0, "type": "external", "label": "Exact scope", "sublabel": "Owner, data and limits", "sources": [{"path": "pipeline/00_discover/CONTEXT.md", "line": 22, "end_line": 32}]},
+    {"id": "mode", "lane": "scope", "col": 1, "type": "security", "label": "Preflight + mode", "sublabel": "Stop if facts are missing", "sources": [{"path": "governance/rules.md", "line": 44, "end_line": 81}]},
+    {"id": "host", "lane": "running", "col": 1, "type": "backend", "label": "Host recon", "sublabel": "Read-only context", "sources": [{"path": "pipeline/00_discover/CONTEXT.md", "line": 33, "end_line": 37}]},
+    {"id": "recon", "lane": "running", "col": 2, "type": "backend", "label": "Target recon", "sublabel": "Bounded, non-invasive", "sources": [{"path": "pipeline/00_discover/CONTEXT.md", "line": 33, "end_line": 37}]},
+    {"id": "active", "lane": "running", "col": 3, "type": "security", "label": "Active-test gate", "sublabel": "Specific approval first", "sources": [{"path": "pipeline/00_discover/CONTEXT.md", "line": 38, "end_line": 42}]},
+    {"id": "source-read", "lane": "source", "col": 1, "type": "backend", "label": "Source review", "sublabel": "Selected repo + revision", "tag": "no endpoint requests", "sources": [{"path": "pipeline/00_discover/CONTEXT.md", "line": 43, "end_line": 51}]},
+    {"id": "records", "lane": "handoff", "col": 2, "type": "database", "label": "Stage evidence", "sublabel": "Hypotheses and limits", "tag": "local: stage lifecycle hooks", "sources": [{"path": "pipeline/00_discover/CONTEXT.md", "line": 52, "end_line": 71}]},
+    {"id": "stages", "lane": "handoff", "col": 3, "type": "backend", "label": "00-05 in order", "sublabel": "Verify required handoffs", "tag": "acceptance pending", "sources": [{"path": "CONTEXT.md", "line": 1, "end_line": 25}, {"path": "CONTEXT.md", "line": 37, "end_line": 42}]},
+    {"id": "merge", "lane": "handoff", "col": 4, "type": "external", "label": "Human merge", "sublabel": "Agent never merges", "sources": [{"path": "pipeline/05_patch/CONTEXT.md", "line": 19, "end_line": 34}]},
+    {"id": "recheck", "lane": "handoff", "col": 5, "type": "backend", "label": "06 Recheck", "sublabel": "Original finding + limits", "sources": [{"path": "pipeline/06_recheck/CONTEXT.md", "line": 18, "end_line": 37}]}
+  ],
+  "edges": [
+    {"id": "intake", "from": "scope", "to": "mode"},
+    {"id": "running-mode", "from": "mode", "to": "host", "label": "default"},
+    {"id": "bounded", "from": "host", "to": "recon"},
+    {"id": "active-permission", "from": "recon", "to": "active", "label": "test proposed", "variant": "security", "role": "branch"},
+    {"id": "source-mode", "from": "mode", "to": "source-read", "label": "explicit", "role": "branch"},
+    {"id": "recon-record", "from": "recon", "to": "records"},
+    {"id": "source-record", "from": "source-read", "to": "records"},
+    {"id": "verify", "from": "records", "to": "stages"},
+    {"id": "merge-gate", "from": "stages", "to": "merge"},
+    {"id": "recheck-gate", "from": "merge", "to": "recheck"}
+  ],
+  "cards": [
+    {"dot": "rose", "title": "No implied authorization", "items": ["The active-test gate ends at the approval request; it does not claim execution.", "Infrastructure, credentials, state changes and publication require separate authorization.", "Missing required inputs, facts, scope or permission stop work."]},
+    {"dot": "cyan", "title": "ICM specialization and pinned scope", "items": ["Intake, Analysis, Execution, Review and Complete are the PPT's general workflow states, not finding outcomes.", "Pipeline stages specialize that lifecycle. Verified handoffs do not imply human acceptance.", "This committed path ends at 06; the local 07_report extension follows owner acceptance of 06."]},
+    {"dot": "amber", "title": "Explicit local hooks, not orchestration", "items": ["stage_enter records started. stage_exit records completed, failed or blocked for the caller's selected stage.", "The local hooks append Operations metadata, not a workflow transition or permission decision.", "Hooks and stage 07 are separately identified working-tree extensions, not ccee30c-verified nodes."]}
+  ]
+}

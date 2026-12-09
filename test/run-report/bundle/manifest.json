@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "app": "synthetic-lab",
+  "run": "fixture-run-1",
+  "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "actor": "fixture-operator",
+  "started_at": "2026-11-16T18:30:00Z",
+  "finished_at": "2026-11-16T18:35:00Z",
+  "scenarios": [
+    {
+      "tool": "synthetic-browser",
+      "name": "baseline",
+      "status": "confirmed",
+      "expected": "confirmed",
+      "result_file": "results/baseline.json"
+    },
+    {
+      "tool": "synthetic-browser",
+      "name": "candidate",
+      "status": "not_reproduced",
+      "expected": "not_reproduced",
+      "result_file": "results/candidate.json"
+    },
+    {
+      "tool": "synthetic-browser",
+      "name": "offscope",
+      "status": "inconclusive",
+      "expected": "inconclusive",
+      "result_file": "results/offscope.json"
+    },
+    {
+      "tool": "synthetic-browser",
+      "name": "bad-control",
+      "status": "inconclusive",
+      "expected": "inconclusive",
+      "result_file": "results/bad-control.json"
+    },
+    {
+      "tool": "synthetic-browser",
+      "name": "redirect",
+      "status": "inconclusive",
+      "expected": "inconclusive",
+      "result_file": "results/redirect.json",
+      "reason_code": "out_of_scope_request",
+      "note": "redirect cannot produce a passing verdict"
+    }
+  ],
+  "tool_runs": [
+    {
+      "tool": "synthetic-browser",
+      "command": "test/verification-pilot/run_browser_demo.sh",
+      "exit_code": 0
+    }
+  ],
+  "not_run": [
+    {
+      "item": "application demo",
+      "reason": "The required repository is not accessible to the operator."
+    }
+  ],
+  "findings": [
+    {
+      "id": "VULN-001",
+      "state": "candidate",
+      "severity": "not recorded",
+      "title": "Synthetic reflected input finding",
+      "evidence_files": [
+        "results/baseline.json"
+      ],
+      "anchors": [
+        "app/routes.py#L10"
+      ]
+    }
+  ],
+  "approvals": [
+    {
+      "kind": "lab-approval",
+      "placeholder": true
+    }
+  ],
+  "remaining": [
+    "Application demo output from the repository owner",
+    {
+      "text": "Follow-up items for the next pull request",
+      "optional": true
+    }
+  ]
+}

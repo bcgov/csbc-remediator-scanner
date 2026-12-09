@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSBC runtime</title>
+<link rel="stylesheet" href="/skin/tokens.css">
+<link rel="stylesheet" href="/skin/layout.css">
+<link rel="stylesheet" href="/skin/controls.css">
+<link rel="stylesheet" href="/skin/tables.css">
+<style>
+  body { margin: 1.5rem auto; padding: 0 1rem; max-width: 880px; }
+  .task { border: 1px solid var(--line); background: var(--surface); border-radius: var(--radius-lg); padding: .6rem .8rem; margin: .4rem 0; cursor: pointer; }
+  .task:hover { background: var(--raised); }
+  .detail { padding: .3rem 0 .3rem 1rem; }
+  .detail div { white-space: pre; font-family: var(--mono); font-size: .85em; }
+  pre { white-space: pre-wrap; word-break: break-word; background: var(--raised); padding: .5rem; border-radius: var(--radius); }
+</style>
+</head>
+<body>
+<h1>CSBC dual-graph runtime</h1>
+<p class="muted">Serving on 127.0.0.1:<span id="port"></span>.
+  A scan result is a candidate, not a confirmed finding. No verification step is wired yet.</p>
+
+<details open>
+  <summary>Five layers</summary>
+  <table id="layers" class="table"><thead><tr><th>Layer</th><th>Path</th><th>Present</th></tr></thead><tbody></tbody></table>
+</details>
+
+<details open>
+  <summary>Runs</summary>
+  <div id="tasks"></div>
+</details>
+
+<script>
+if (!matchMedia("(prefers-color-scheme: dark)").matches) document.documentElement.dataset.theme = "light";
+var TOKEN = ((/(?:^|[#&])token=([0-9a-f]+)/.exec(location.hash)) || [])[1] || "";  // from the URL fragment; never templated into the page
+
+function api(path, options) {
+  options = options || {};
+  options.headers = Object.assign({}, options.headers, {"Authorization": "Bearer " + TOKEN});
+  return fetch(path, options).then(function (response) {
+    return response.json().then(function (data) { return {ok: response.ok, data: data}; });
+  });
+}
+
+function cell(row, value) {
+  var td = document.createElement("td");
+  td.textContent = value;
+  row.appendChild(td);
+}
+
+function loadLayers() {
+  api("/api/layers").then(function (result) {
+    var body = document.querySelector("#layers tbody");
+    body.innerHTML = "";
+    result.data.forEach(function (row) {
+      var tr = document.createElement("tr");
+      cell(tr, row.layer);
+      cell(tr, row.path);
+      var td = document.createElement("td");
+      td.className = row.exists ? "ok" : "bad";
+      td.textContent = row.exists ? "yes" : "no";
+      tr.appendChild(td);
+      body.appendChild(tr);
+    });
+  });
+}
+
+function depthOf(node, nodes, cache) {
+  if (node.id in cache) return cache[node.id];
+  cache[node.id] = 0;  // guards against a cycle while this lookup is in flight
+  var parent = node.parent && nodes.find(function (candidate) { return candidate.id === node.parent; });
+  return cache[node.id] = parent ? depthOf(parent, nodes, cache) + 1 : 0;
+}
+
+function renderGraph(container, nodes) {
+  var cache = {};
+  nodes.forEach(function (node) {
+    var line = document.createElement("div");
+    line.textContent = "  ".repeat(depthOf(node, nodes, cache)) +
+      node.kind + ": " + node.label + " [" + node.state + "]";
+    container.appendChild(line);
+  });
+}
+
+function loadTaskDetail(taskId, into) {
+  into.innerHTML = "Loading…";
+  api("/api/tasks/" + taskId).then(function (result) {
+    into.innerHTML = "";
+    if (!result.ok) { into.textContent = result.data.error || "Could not load this task."; return; }
+    renderGraph(into, result.data.graph);
+    var coverage = result.data.coverage;
+    var summary = document.createElement("p");
+    summary.className = "muted";
+    summary.textContent = "Coverage: " + coverage.covered + " of " + coverage.total + " assets covered.";
+    into.appendChild(summary);
+  });
+}
+
+function loadTasks() {
+  api("/api/tasks").then(function (result) {
+    var list = document.getElementById("tasks");
+    list.innerHTML = "";
+    if (!result.data.length) { list.textContent = "No runs yet."; return; }
+    result.data.forEach(function (task) {
+      var row = document.createElement("div");
+      row.className = "task";
+      row.textContent = task.goal + " — [" + task.status + ", " + task.verdict + "] " + task.id;
+      var detail = document.createElement("div");
+      detail.className = "detail";
+      detail.hidden = true;
+      row.addEventListener("click", function () {
+        detail.hidden = !detail.hidden;
+        if (!detail.hidden) loadTaskDetail(task.id, detail);
+      });
+      list.appendChild(row);
+      list.appendChild(detail);
+    });
+  });
+}
+
+document.getElementById("port").textContent = location.port;
+loadLayers();
+loadTasks();
+</script>
+</body>
+</html>

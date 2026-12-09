@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "run_id": "lab-run-002",
+  "tool": "zap_baseline",
+  "target": {"url": "http://localhost:8080/"},
+  "route": "/",
+  "method": "GET",
+  "data_class": "synthetic",
+  "identity_ref": "none",
+  "limits": {"max_seconds": 600, "max_requests_total": 200, "max_output_bytes": 2097152},
+  "approver": "placeholder-lab",
+  "issued_at": "2026-11-19T00:00:00Z",
+  "expires_at": "2026-11-19T12:00:00Z",
+  "approvals": ["recon_connectivity_approval"],
+  "placeholder": true,
+  "network_class": "private"
+}

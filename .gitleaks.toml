@@ -1,0 +1,16 @@
+title = "csbc-remediator-scanner gitleaks config"
+
+[extend]
+useDefault = true
+
+# Fake credentials used as redaction/parser test fixtures.
+[[allowlists]]
+description = "Synthetic test fixtures and documentation examples"
+paths = [
+  '''knowledge/tools/jwt_tool\.md''',
+  '''tools/toolbox/parity_report\.py''',
+  '''crates/proxy-rs/src/redact/tests\.rs''',
+  '''crates/proxy-rs/src/redact\.rs''',
+  '''test/tools/test_get_token\.sh''',
+  '''evaluation/test_.*\.py''',
+]

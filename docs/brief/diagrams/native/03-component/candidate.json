@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Assessment responsibilities and capability gates",
+    "output": "brief/diagrams/interactive/03-component.html",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "repository": {"url": "https://github.com/bcgov/csbc-remediator-scanner-bcgov", "revision": "ccee30cebf11394dab0308d9c2eccd87089ce403", "link_mode": "local-only"}
+  },
+  "components": [
+    {"id": "stage", "type": "backend", "label": "Current stage", "sublabel": "Required inputs and handoff", "pos": [40, 40], "size": [180, 70], "sources": [{"path": "CONTEXT.md", "line": 15, "end_line": 25}]},
+    {"id": "preflight", "type": "security", "label": "Agent preflight", "sublabel": "Target, owner, data and limits", "tag": "stop if missing", "pos": [415, 35], "size": [210, 80], "sources": [{"path": "governance/rules.md", "line": 44, "end_line": 64}, {"path": "pipeline/00_discover/CONTEXT.md", "line": 22, "end_line": 46}]},
+    {"id": "mode", "type": "backend", "label": "Mode selection", "sublabel": "Running default; source explicit", "pos": [830, 40], "size": [210, 70], "sources": [{"path": "pipeline/00_discover/CONTEXT.md", "line": 22, "end_line": 24}]},
+    {"id": "host", "type": "backend", "label": "Host then target recon", "sublabel": "Read-only host; bounded target", "tag": "no active test permission", "pos": [820, 270], "size": [230, 80], "sources": [{"path": "pipeline/00_discover/CONTEXT.md", "line": 28, "end_line": 37}]},
+    {"id": "source", "type": "backend", "label": "Source-only review", "sublabel": "Selected repo and revision", "tag": "no endpoint requests", "pos": [415, 270], "size": [210, 80], "sources": [{"path": "pipeline/00_discover/CONTEXT.md", "line": 43, "end_line": 51}]},
+    {"id": "active", "type": "security", "label": "Active-test approval", "sublabel": "Named test and exact scope", "tag": "specific approval first", "pos": [40, 265], "size": [205, 80], "sources": [{"path": "pipeline/00_discover/CONTEXT.md", "line": 38, "end_line": 42}]},
+    {"id": "action", "type": "security", "label": "Separate action approval", "sublabel": "Infrastructure and credentials", "pos": [35, 490], "size": [230, 70], "sources": [{"path": "governance/rules.md", "line": 66, "end_line": 69}]},
+    {"id": "handoff", "type": "database", "label": "Evidence + handoff", "sublabel": "Verify; acceptance pending", "tag": "local: explicit stage hooks", "pos": [810, 490], "size": [235, 80], "sources": [{"path": "pipeline/00_discover/CONTEXT.md", "line": 57, "end_line": 86}, {"path": "CONTEXT.md", "line": 20, "end_line": 25}]}
+  ],
+  "connections": [
+    {"id": "stage-check", "from": "stage", "to": "preflight", "label": "check inputs"},
+    {"id": "selected-mode", "from": "preflight", "to": "mode", "label": "approved scope"},
+    {"id": "running-branch", "from": "mode", "to": "host", "label": "running mode"},
+    {"id": "source-branch", "from": "mode", "to": "source", "label": "source-only"},
+    {"id": "active-gate", "from": "stage", "to": "active", "label": "active test proposed", "variant": "security"},
+    {"id": "action-gate", "from": "stage", "to": "action", "label": "separate action proposed", "variant": "security"},
+    {"id": "recon-evidence", "from": "host", "to": "handoff", "label": "record evidence"},
+    {"id": "source-evidence", "from": "source", "to": "handoff", "label": "record source evidence"}
+  ],
+  "cards": [
+    {"dot": "rose", "title": "Instruction-level controls", "items": ["This is a responsibility map, not software enforcement.", "Initial permission covers only bounded connectivity and non-invasive target reconnaissance.", "Approval for one test never grants approval for another action; source evidence also feeds stage output."]},
+    {"dot": "cyan", "title": "Handoff scope", "items": ["The agent checks facts and permissions before each capability call.", "Active tests and infrastructure or credential actions have independent approvals, not a sequential prerequisite.", "Verified 00-05 outputs can advance with acceptance pending. Human merge is required before 06."]},
+    {"dot": "amber", "title": "Local hook extension", "items": ["The working tree adds explicit stage_enter and stage_exit records, linked to evidence references.", "Hooks are Capabilities that produce Operations records. They neither enforce these gates nor choose a stage.", "Hooks and 07_report are outside ccee30c source verification; the gallery identifies their local file hashes."]}
+  ]
+}

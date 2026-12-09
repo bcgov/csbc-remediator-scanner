@@ -1,0 +1,410 @@
+{
+  "schema_version": 1,
+  "rules": {
+    "model_gets_shell": false,
+    "free_form_args": false
+  },
+  "http_methods": ["GET", "HEAD", "OPTIONS", "POST", "PUT", "DELETE", "PATCH"],
+  "scan_modes": {
+    "nmap_lab_port": {"tool": "nmap_connect_scan", "ports": null, "max_seconds": 120, "max_rate": 10, "max_output_bytes": 524288},
+    "nmap_web": {"tool": "nmap_connect_scan", "ports": [80, 443, 3000, 5000, 8000, 8080, 8443], "max_seconds": 180, "max_rate": 10, "max_output_bytes": 524288},
+    "nmap_common": {"tool": "nmap_connect_scan", "ports": [21, 22, 23, 25, 53, 80, 110, 111, 135, 139, 143, 389, 443, 445, 993, 995, 1433, 3000, 3306, 3389, 5000, 5432, 6379, 8000, 8080, 8443, 9200, 27017], "max_seconds": 300, "max_rate": 20, "max_output_bytes": 1048576},
+    "zap_baseline_quick": {"tool": "zap_baseline", "profile": "baseline", "spider_minutes": 1, "max_seconds": 600, "max_requests_total": 200, "max_output_bytes": 2097152},
+    "zap_baseline_deep": {"tool": "zap_baseline", "profile": "baseline", "spider_minutes": 5, "max_seconds": 900, "max_requests_total": 300, "max_output_bytes": 4194304},
+    "zap_full_active": {"tool": "zap_full_active", "profile": "active", "spider_minutes": 5, "max_seconds": 1800, "max_requests_total": 300, "max_output_bytes": 4194304},
+    "nuclei_exposures": {"tool": "nuclei_templates", "max_seconds": 900, "max_rate": 5, "max_requests_total": 500, "max_output_bytes": 4194304},
+    "trivy_image_example": {"tool": "trivy_image", "max_seconds": 600, "max_output_bytes": 8388608},
+    "trivy_fs_example": {"tool": "trivy_fs", "max_seconds": 600, "max_output_bytes": 8388608},
+    "semgrep_example_src": {"tool": "semgrep_src", "max_seconds": 900, "max_output_bytes": 8388608},
+    "gitleaks_example_src": {"tool": "gitleaks_src", "max_seconds": 300, "max_output_bytes": 2097152},
+    "osv_example_src": {"tool": "osv_scanner_src", "max_seconds": 600, "max_output_bytes": 4194304},
+    "schemathesis_anon": {"tool": "schemathesis_openapi", "max_seconds": 900, "max_rate": 5, "max_requests_total": 300, "max_output_bytes": 4194304},
+    "schemathesis_lab_login": {"tool": "schemathesis_openapi", "max_seconds": 900, "max_rate": 5, "max_requests_total": 300, "max_output_bytes": 4194304},
+    "httpx_fingerprint": {"tool": "httpx_fingerprint", "max_seconds": 300, "max_rate": 5, "max_requests_total": 200, "max_output_bytes": 2097152},
+    "katana_crawl": {"tool": "katana_crawl", "max_seconds": 600, "max_rate": 5, "max_requests_total": 500, "max_output_bytes": 4194304},
+    "ffuf_discovery": {"tool": "ffuf_discovery", "max_seconds": 900, "max_rate": 5, "max_requests_total": 500, "max_output_bytes": 4194304},
+    "nikto_misconfig": {"tool": "nikto_misconfig", "max_seconds": 900, "max_rate": 5, "max_requests_total": 500, "max_output_bytes": 4194304},
+    "testssl_tls": {"tool": "testssl_tls", "max_seconds": 600, "max_rate": 5, "max_requests_total": 200, "max_output_bytes": 2097152},
+    "sqlmap_low": {"tool": "sqlmap_low", "max_seconds": 900, "max_rate": 1, "max_requests_total": 300, "max_output_bytes": 4194304},
+    "dalfox_xss": {"tool": "dalfox_xss", "max_seconds": 900, "max_rate": 5, "max_requests_total": 300, "max_output_bytes": 4194304},
+    "jwt_tool_checks": {"tool": "jwt_tool_checks", "max_seconds": 300, "max_rate": 1, "max_requests_total": 50, "max_output_bytes": 1048576}
+  },
+  "gated_capabilities": {
+    "remediation_pr": {
+      "approval": "required",
+      "allowed_owners": ["example-org"],
+      "denied_owners": ["bcgov"],
+      "max_patch_lines": 120,
+      "max_seconds": 600
+    }
+  },
+  "tools": [
+    {
+      "id": "nmap_connect_scan",
+      "tier": 1,
+      "enabled_default": true,
+      "loadable": true,
+      "image": {
+        "upstream": "instrumentisto/nmap",
+        "image_digest": "sha256:96f6ed194519b62421a1a1c57809e65a7f94d2aa1c8c25676f247e5e148c0827"
+      },
+      "argv_template": [
+        "nmap",
+        "-sT",
+        "-Pn",
+        "-n",
+        "-T2",
+        "--max-retries",
+        "1",
+        "--max-rate",
+        "{max_rate}",
+        "--host-timeout",
+        "{host_timeout_s}s",
+        "-p",
+        "{port_list}",
+        "-oX",
+        "-",
+        "{target_host}"
+      ],
+      "flag_deny_list": [
+        "-sS",
+        "-sU",
+        "-sA",
+        "-sN",
+        "-sF",
+        "-sX",
+        "-sO",
+        "-sI",
+        "-O",
+        "-A",
+        "-iL",
+        "-iR",
+        "--script-args",
+        "--script-args-file",
+        "--script-updatedb",
+        "--send-eth",
+        "--spoof-mac",
+        "-S",
+        "-D",
+        "-e",
+        "-f",
+        "--mtu",
+        "--data",
+        "--data-string",
+        "--data-length",
+        "--ip-options",
+        "--badsum",
+        "-T4",
+        "-T5",
+        "--privileged",
+        "--datadir",
+        "--resume",
+        "--stylesheet",
+        "-oN",
+        "-oG",
+        "-oA",
+        "-oS",
+        "--script=*"
+      ],
+      "required_approvals": [
+        "recon_connectivity_approval"
+      ],
+      "limits": {
+        "max_seconds": 300,
+        "max_packets_per_second": 20,
+        "max_requests_per_second": null,
+        "max_output_bytes": 1048576,
+        "max_hosts": 1,
+        "max_ports": 100
+      },
+      "network_policy": {
+        "other_egress": "deny",
+        "egress_rule_id": "example-real-001",
+        "egress_mode": "internal",
+        "oc_tunnel": true
+      },
+      "parser": {
+        "id": "parser.nmap_xml.v1",
+        "status": "implemented"
+      },
+      "parser_status": "live_validated",
+      "tmpfs": [
+        {
+          "path": "/tmp",
+          "size_mb": 16
+        }
+      ]
+    },
+    {
+      "id": "zap_baseline",
+      "tier": 1,
+      "enabled_default": true,
+      "loadable": true,
+      "image": {
+        "upstream": "ghcr.io/zaproxy/zaproxy:stable",
+        "image_digest": "sha256:9624669db72f54d86c4b46a7064518bd9bf79d8c61a4c31befa9923489f328af"
+      },
+      "argv_template": [
+        "zap-baseline.py",
+        "-t",
+        "{target_url}",
+        "-m",
+        "{spider_minutes}",
+        "-T",
+        "{max_minutes}",
+        "-J",
+        "zap.json",
+        "-I",
+        "-z",
+        "-Xmx1g"
+      ],
+      "flag_deny_list": [
+        "-a",
+        "-j",
+        "-c",
+        "-u",
+        "-g",
+        "-r",
+        "-w",
+        "-x",
+        "-P",
+        "--hook",
+        "--auth_*",
+        "-config",
+        "-addoninstall",
+        "-d"
+      ],
+      "required_approvals": [
+        "recon_connectivity_approval"
+      ],
+      "limits": {
+        "max_seconds": 900,
+        "max_packets_per_second": null,
+        "max_requests_per_second": 5,
+        "max_requests_total": 300,
+        "max_output_bytes": 4194304,
+        "max_hosts": 1
+      },
+      "network_policy": {
+        "other_egress": "deny",
+        "egress_rule_id": "example-real-zap-001",
+        "egress_mode": "internal",
+        "oc_tunnel": true
+      },
+      "parser": {
+        "id": "parser.zap_json.v1",
+        "status": "implemented"
+      },
+      "parser_status": "live_validated",
+      "container_user": "1000:1000",
+      "output": {
+        "mount": "/zap/wrk",
+        "file": "zap.json"
+      },
+      "tmpfs": [
+        {
+          "path": "/tmp",
+          "size_mb": 64
+        },
+        {
+          "path": "/home/zap",
+          "size_mb": 256
+        }
+      ]
+    },
+    {
+      "id": "zap_full_active",
+      "workdir": "/home/zap",
+      "tier": 1,
+      "enabled_default": true,
+      "loadable": true,
+      "image": {
+        "upstream": "ghcr.io/zaproxy/zaproxy:stable",
+        "image_digest": "sha256:9624669db72f54d86c4b46a7064518bd9bf79d8c61a4c31befa9923489f328af"
+      },
+      "argv_template": [
+        "zap-full-scan.py",
+        "-t",
+        "{target_url}",
+        "-m",
+        "{spider_minutes}",
+        "-T",
+        "{max_minutes}",
+        "-J",
+        "zap.json",
+        "-I",
+        "-z",
+        "-Xmx2g -config selenium.firefoxBinary=/bin/false -openapiurl {openapi_url}"
+      ],
+      "flag_deny_list": [
+        "-a",
+        "-j",
+        "-c",
+        "-u",
+        "-g",
+        "-r",
+        "-w",
+        "-x",
+        "-P",
+        "--hook",
+        "--auth_*",
+        "-config",
+        "-addoninstall",
+        "-d"
+      ],
+      "required_approvals": [
+        "recon_connectivity_approval"
+      ],
+      "limits": {
+        "max_seconds": 1800,
+        "max_packets_per_second": null,
+        "max_requests_per_second": 5,
+        "max_requests_total": 300,
+        "max_output_bytes": 4194304,
+        "max_hosts": 1
+      },
+      "network_policy": {
+        "other_egress": "deny",
+        "egress_rule_id": "example-real-zap-active-001",
+        "egress_mode": "internal",
+        "oc_tunnel": true
+      },
+      "parser": {
+        "id": "parser.zap_json.v1",
+        "status": "implemented"
+      },
+      "parser_status": "live_validated",
+      "container_user": "1000:1000",
+      "output": {
+        "mount": "/zap/wrk",
+        "file": "zap.json"
+      },
+      "tmpfs": [
+        {
+          "path": "/tmp",
+          "size_mb": 64
+        },
+        {
+          "path": "/home/zap",
+          "size_mb": 512
+        }
+      ]
+    },
+    {
+      "id": "nuclei_templates", "tier": 1, "enabled_default": true, "loadable": true,
+      "image": {"upstream": "projectdiscovery/nuclei:v3.11.1", "image_digest": "sha256:582d5546902e67052097cb2d07296c642d50a1afc5e44623cb038845df9a32eb"},
+      "argv_template": ["nuclei", "-u", "{target_url}", "-t", "/templates/http/exposures", "-t", "/templates/http/misconfiguration", "-t", "/templates/http/cves", "-rl", "{max_rate}", "-duc", "-ni", "-jsonl", "nuclei.jsonl"],
+      "flag_deny_list": ["-ud", "-update-templates", "-ut", "-l", "-iserver", "-code", "-headless", "-dast", "-fuzz"],
+      "required_approvals": ["recon_connectivity_approval"],
+      "limits": {"max_seconds": 900, "max_packets_per_second": null, "max_requests_per_second": 5, "max_requests_total": 500, "max_output_bytes": 4194304, "max_hosts": 1},
+      "network_policy": {"other_egress": "deny", "egress_rule_id": "example-lab-nuclei-001", "egress_mode": "internal", "oc_tunnel": true},
+      "parser": {"id": "parser.nuclei_jsonl.v1", "status": "implemented"}, "parser_status": "fixture_validated",
+      "container_user": "1000:1000", "output": {"mount": "/out", "file": "nuclei.jsonl"},
+      "workdir": "/out",
+      "tmpfs": [{"path": "/tmp", "size_mb": 64}]
+    },
+    {
+      "id": "trivy_image", "tier": 1, "enabled_default": true, "loadable": true,
+      "image": {"upstream": "aquasec/trivy:0.77.0", "image_digest": "sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36"},
+      "argv_template": ["trivy", "--cache-dir", "/cache", "image", "--skip-db-update", "--offline-scan", "-f", "json", "-o", "trivy-image.json", "--input", "/image/image.tar"],
+      "flag_deny_list": ["--server", "--download-db-only", "--reset", "--clear-cache", "--token"],
+      "required_approvals": ["recon_connectivity_approval"],
+      "limits": {"max_seconds": 600, "max_packets_per_second": null, "max_requests_per_second": null, "max_requests_total": null, "max_output_bytes": 8388608, "max_hosts": 1},
+      "network_policy": {"other_egress": "deny", "egress_rule_id": null, "egress_mode": "internal", "oc_tunnel": false},
+      "parser": {"id": "parser.trivy_json.v1", "status": "implemented"}, "parser_status": "fixture_validated",
+      "container_user": "1000:1000", "output": {"mount": "/out", "file": "trivy-image.json"},
+      "workdir": "/out",
+      "tmpfs": [{"path": "/tmp", "size_mb": 256}]
+    },
+    {
+      "id": "trivy_fs", "tier": 1, "enabled_default": true, "loadable": true,
+      "image": {"upstream": "aquasec/trivy:0.77.0", "image_digest": "sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36"},
+      "argv_template": ["trivy", "--cache-dir", "/cache", "fs", "--skip-db-update", "--offline-scan", "-f", "json", "-o", "trivy-fs.json", "/src"],
+      "flag_deny_list": ["--server", "--download-db-only", "--reset", "--clear-cache", "--token"],
+      "required_approvals": ["recon_connectivity_approval"],
+      "limits": {"max_seconds": 600, "max_packets_per_second": null, "max_requests_per_second": null, "max_requests_total": null, "max_output_bytes": 8388608, "max_hosts": 1},
+      "network_policy": {"other_egress": "deny", "egress_rule_id": null, "egress_mode": "internal", "oc_tunnel": false},
+      "parser": {"id": "parser.trivy_json.v1", "status": "implemented"}, "parser_status": "fixture_validated",
+      "container_user": "1000:1000", "output": {"mount": "/out", "file": "trivy-fs.json"},
+      "workdir": "/out",
+      "tmpfs": [{"path": "/tmp", "size_mb": 256}]
+    },
+    {
+      "id": "schemathesis_openapi", "tier": 1, "enabled_default": true, "loadable": true,
+      "image": {"upstream": "schemathesis/schemathesis:v4.34.4", "image_digest": "sha256:1d25affc81d9ba08d6a6720ec645d6b95722b510d6ca69ff4395ef146d3270fe"},
+      "argv_template": ["schemathesis", "run", "{openapi_url}", "--url", "{target_url}", "--rate-limit", "{max_rate}/s", "--include-method-regex", "{http_methods}", "--max-examples", "10", "--report", "junit", "--report-junit-path", "schemathesis.xml"],
+      "flag_deny_list": ["-H", "--header", "--auth", "-A", "--auth-type", "--base-url"],
+      "required_approvals": ["recon_connectivity_approval"],
+      "limits": {"max_seconds": 900, "max_packets_per_second": null, "max_requests_per_second": 5, "max_requests_total": 300, "max_output_bytes": 4194304, "max_hosts": 1},
+      "network_policy": {"other_egress": "deny", "egress_rule_id": "example-lab-schemathesis-001", "egress_mode": "internal", "oc_tunnel": true},
+      "parser": {"id": "parser.schemathesis_junit.v1", "status": "implemented"}, "parser_status": "fixture_validated",
+      "container_user": "1000:1000", "output": {"mount": "/out", "file": "schemathesis.xml"},
+      "workdir": "/out",
+      "tmpfs": [{"path": "/tmp", "size_mb": 64}]
+    },
+    {
+      "id": "newman_collection", "tier": 1, "enabled_default": false, "loadable": false,
+      "image": {"upstream": "postman/newman:6.1.3-alpine", "image_digest": "sha256:d9b5e780ead0026bbb37f3759cd7b10fc8a88cd4030c8266a7c5e343d75a5198"},
+      "argv_template": ["newman", "run", "/collections/example-service.postman_collection.json", "-e", "/collections/environment.json", "--env-var", "base_url={target_url}", "--reporters", "junit", "--reporter-junit-export", "newman.xml"],
+      "flag_deny_list": ["--global-var", "--export-environment", "--export-globals", "--export-collection", "--insecure", "-k", "--ssl-client-cert", "--ssl-client-key"],
+      "required_approvals": ["recon_connectivity_approval"],
+      "limits": {"max_seconds": 600, "max_packets_per_second": null, "max_requests_per_second": 5, "max_requests_total": 300, "max_output_bytes": 4194304, "max_hosts": 1},
+      "network_policy": {"other_egress": "deny", "egress_rule_id": "example-lab-newman-001", "egress_mode": "internal", "oc_tunnel": true},
+      "parser": {"id": "parser.newman_junit.v1", "status": "unimplemented"},
+      "container_user": "1000:1000", "output": {"mount": "/out", "file": "newman.xml"},
+      "tmpfs": [{"path": "/tmp", "size_mb": 64}]
+    },
+    {
+      "id": "semgrep_src", "tier": 1, "enabled_default": true, "loadable": true,
+      "image": {"upstream": "semgrep/semgrep:1.95.0", "image_digest": "sha256:30e6afa99ebd8e7b4115d4904898108eb4bf77025819e9263f09cf14e6f6e549"},
+      "argv_template": ["semgrep", "scan", "--metrics=off", "--disable-version-check", "--config", "/rules/csharp.yml", "--config", "/rules/javascript.yml", "--config", "/rules/react.yml", "--json", "-o", "semgrep.json", "/src"],
+      "flag_deny_list": ["--config=auto", "--login", "--autofix", "--metrics=on", "--pro", "--dataflow-traces", "--exclude-rule"],
+      "required_approvals": ["recon_connectivity_approval"],
+      "limits": {"max_seconds": 900, "max_packets_per_second": null, "max_requests_per_second": null, "max_requests_total": null, "max_output_bytes": 8388608, "max_hosts": 1},
+      "network_policy": {"other_egress": "deny", "egress_rule_id": null, "egress_mode": "internal", "oc_tunnel": false},
+      "parser": {"id": "parser.semgrep_json.v1", "status": "implemented"}, "parser_status": "fixture_validated",
+      "container_user": "1000:1000", "output": {"mount": "/out", "file": "semgrep.json"},
+      "workdir": "/out",
+      "tmpfs": [{"path": "/tmp", "size_mb": 256}]
+    },
+    {
+      "id": "gitleaks_src", "tier": 1, "enabled_default": true, "loadable": true,
+      "image": {"upstream": "zricethezav/gitleaks:v8.21.2", "image_digest": "sha256:0e99e8821643ea5b235718642b93bb32486af9c8162c8b8731f7cbdc951a7f46"},
+      "argv_template": ["gitleaks", "detect", "--source", "/src", "--no-banner", "--redact", "--report-format", "json", "--report-path", "gitleaks.json"],
+      "flag_deny_list": ["--no-git", "--verbose", "-v", "--redact=false", "--baseline-path", "--config"],
+      "required_approvals": ["recon_connectivity_approval"],
+      "limits": {"max_seconds": 300, "max_packets_per_second": null, "max_requests_per_second": null, "max_requests_total": null, "max_output_bytes": 2097152, "max_hosts": 1},
+      "network_policy": {"other_egress": "deny", "egress_rule_id": null, "egress_mode": "internal", "oc_tunnel": false},
+      "parser": {"id": "parser.gitleaks_json.v1", "status": "implemented"}, "parser_status": "fixture_validated",
+      "container_user": "1000:1000", "output": {"mount": "/out", "file": "gitleaks.json"},
+      "workdir": "/out",
+      "tmpfs": [{"path": "/tmp", "size_mb": 64}]
+    },
+    {
+      "id": "osv_scanner_src", "tier": 1, "enabled_default": true, "loadable": true,
+      "image": {"upstream": "ghcr.io/google/osv-scanner:v1.9.2", "image_digest": "sha256:239d47ec1a70af430c3cd57524d18e8b2d2dc2f28869384217b64f409ab6650a"},
+      "argv_template": ["/osv-scanner", "--experimental-offline", "--format", "json", "--output", "osv.json", "-r", "/src"],
+      "flag_deny_list": ["--download-offline-databases", "--experimental-offline-vulnerabilities", "--call-analysis"],
+      "required_approvals": ["recon_connectivity_approval"],
+      "limits": {"max_seconds": 600, "max_packets_per_second": null, "max_requests_per_second": null, "max_requests_total": null, "max_output_bytes": 4194304, "max_hosts": 1},
+      "network_policy": {"other_egress": "deny", "egress_rule_id": null, "egress_mode": "internal", "oc_tunnel": false},
+      "parser": {"id": "parser.osv_json.v1", "status": "implemented"}, "parser_status": "fixture_validated",
+      "container_user": "1000:1000", "output": {"mount": "/out", "file": "osv.json"},
+      "workdir": "/out",
+      "tmpfs": [{"path": "/tmp", "size_mb": 128}]
+    },
+    {"id": "httpx_fingerprint", "tier": 1, "enabled_default": false, "loadable": false, "image": {"upstream": "projectdiscovery/httpx:v1.12.0", "image_digest": "sha256:f8275a7c6aaec187249df9eaf4ad9196f4677adfc6a51a47b4aaa1d4db4f8ffc"}, "argv_template": ["httpx", "-u", "{target_url}", "-rl", "{max_rate}", "-td", "-sc", "-title", "-server", "-json", "-o", "httpx.jsonl", "-silent"], "flag_deny_list": ["-l", "-update", "-up", "-H", "-proxy", "-sr"], "required_approvals": ["recon_connectivity_approval"], "limits": {"max_seconds": 900, "max_packets_per_second": null, "max_requests_per_second": 5, "max_requests_total": 500, "max_output_bytes": 4194304, "max_hosts": 1}, "network_policy": {"other_egress": "deny", "egress_rule_id": "example-lab-httpx-001", "egress_mode": "internal", "oc_tunnel": true}, "parser": {"id": "parser.httpx.v1", "status": "unimplemented"}, "container_user": "1000:1000", "output": {"mount": "/out", "file": "httpx.jsonl"},
+      "tmpfs": [{"path": "/tmp", "size_mb": 64}]},
+    {"id": "katana_crawl", "tier": 1, "enabled_default": false, "loadable": false, "image": {"upstream": "projectdiscovery/katana:v1.9.0", "image_digest": "sha256:5ef26e3fe506130acd818f098e63c4b295b399af501df29a9509d5c872b5e456"}, "argv_template": ["katana", "-u", "{target_url}", "-d", "3", "-rl", "{max_rate}", "-jsonl", "-o", "katana.jsonl", "-silent"], "flag_deny_list": ["-l", "-update", "-H", "-proxy", "-hl", "-headless", "-cs", "-fs"], "required_approvals": ["recon_connectivity_approval"], "limits": {"max_seconds": 900, "max_packets_per_second": null, "max_requests_per_second": 5, "max_requests_total": 500, "max_output_bytes": 4194304, "max_hosts": 1}, "network_policy": {"other_egress": "deny", "egress_rule_id": "example-lab-katana-001", "egress_mode": "internal", "oc_tunnel": true}, "parser": {"id": "parser.katana.v1", "status": "unimplemented"}, "container_user": "1000:1000", "output": {"mount": "/out", "file": "katana.jsonl"},
+      "tmpfs": [{"path": "/tmp", "size_mb": 64}]},
+    {"id": "ffuf_discovery", "tier": 1, "enabled_default": false, "loadable": false, "image": {"upstream": "secsi/ffuf:latest", "image_digest": "sha256:ee0390afbb0471c18cb6c0407191b424d86dc4ab30c04fb93b3908751a33bc5e"}, "argv_template": ["ffuf", "-u", "{target_url}/FUZZ", "-w", "/wordlists/seclists-subset.txt", "-rate", "{max_rate}", "-of", "json", "-o", "ffuf.json", "-s"], "flag_deny_list": ["-H", "-x", "-replay-proxy", "-request", "-request-proto", "-recursion", "-X", "-d", "-b"], "required_approvals": ["recon_connectivity_approval"], "limits": {"max_seconds": 900, "max_packets_per_second": null, "max_requests_per_second": 5, "max_requests_total": 500, "max_output_bytes": 4194304, "max_hosts": 1}, "network_policy": {"other_egress": "deny", "egress_rule_id": "example-lab-ffuf-001", "egress_mode": "internal", "oc_tunnel": true}, "parser": {"id": "parser.ffuf.v1", "status": "unimplemented"}, "container_user": "1000:1000", "output": {"mount": "/out", "file": "ffuf.json"},
+      "tmpfs": [{"path": "/tmp", "size_mb": 64}]},
+    {"id": "nikto_misconfig", "tier": 1, "enabled_default": false, "loadable": false, "image": {"upstream": "secfigo/nikto:latest", "image_digest": "sha256:fdb9c08ee732d6ef85c4321c276af0acacc6bcf478980540387ef80ba1818799"}, "argv_template": ["nikto", "-h", "{target_url}", "-maxtime", "{host_timeout_s}s", "-Format", "json", "-output", "nikto.json", "-nointeractive"], "flag_deny_list": ["-update", "-config", "-useproxy", "-id", "-Plugins", "-Tuning"], "required_approvals": ["recon_connectivity_approval"], "limits": {"max_seconds": 900, "max_packets_per_second": null, "max_requests_per_second": 5, "max_requests_total": 500, "max_output_bytes": 4194304, "max_hosts": 1}, "network_policy": {"other_egress": "deny", "egress_rule_id": "example-lab-nikto-001", "egress_mode": "internal", "oc_tunnel": true}, "parser": {"id": "parser.nikto.v1", "status": "unimplemented"}, "container_user": "1000:1000", "output": {"mount": "/out", "file": "nikto.json"},
+      "tmpfs": [{"path": "/tmp", "size_mb": 64}]},
+    {"id": "testssl_tls", "tier": 1, "enabled_default": false, "loadable": false, "image": {"upstream": "drwetter/testssl.sh:3.2", "image_digest": "sha256:4d416222ad11e88e16c715e99ebb159a8f535e2f052dd722099e0a3955202e82"}, "argv_template": ["testssl.sh", "--jsonfile", "testssl.json", "--warnings", "off", "--connect-timeout", "10", "{target_host}"], "flag_deny_list": ["--file", "--proxy", "--mx", "--sneaky", "--ssl-native", "--mapping"], "required_approvals": ["recon_connectivity_approval"], "limits": {"max_seconds": 900, "max_packets_per_second": null, "max_requests_per_second": 5, "max_requests_total": 500, "max_output_bytes": 4194304, "max_hosts": 1}, "network_policy": {"other_egress": "deny", "egress_rule_id": "example-lab-testssl-001", "egress_mode": "internal", "oc_tunnel": true}, "parser": {"id": "parser.testssl.v1", "status": "unimplemented"}, "container_user": "1000:1000", "output": {"mount": "/out", "file": "testssl.json"},
+      "tmpfs": [{"path": "/tmp", "size_mb": 64}]},
+    {"id": "sqlmap_low", "tier": 1, "enabled_default": false, "loadable": false, "image": {"upstream": "parrotsec/sqlmap:latest", "image_digest": "sha256:87c628df108ea6d3d4eaad4ec7795e97d3cda42cc0db6da22dea49f18dc46c9d"}, "argv_template": ["sqlmap", "-u", "{target_url}", "--batch", "--level", "1", "--risk", "1", "--delay", "1", "--threads", "1", "--random-agent", "--flush-session"], "flag_deny_list": ["--os-shell", "--os-cmd", "--sql-shell", "--file-read", "--file-write", "--reg-read", "--reg-write", "--dump", "--dump-all", "--passwords", "--priv-esc", "--proxy", "-r", "-l", "-m", "-x", "--eval", "--tamper"], "required_approvals": ["recon_connectivity_approval"], "limits": {"max_seconds": 900, "max_packets_per_second": null, "max_requests_per_second": 5, "max_requests_total": 500, "max_output_bytes": 4194304, "max_hosts": 1}, "network_policy": {"other_egress": "deny", "egress_rule_id": "example-lab-sqlmap-001", "egress_mode": "internal", "oc_tunnel": true}, "parser": {"id": "parser.sqlmap.v1", "status": "unimplemented"}, "container_user": "1000:1000", "tmpfs": [{"path": "/tmp", "size_mb": 64}]},
+    {"id": "dalfox_xss", "tier": 1, "enabled_default": false, "loadable": false, "image": {"upstream": "hahwul/dalfox:v3.3.0", "image_digest": "sha256:1712f87d38821f2c3ef807d1a8c8e18ac3e5e30acd44d781d48299c9a8c5c8fe"}, "argv_template": ["dalfox", "url", "{target_url}", "--delay", "200", "--worker", "1", "--format", "json", "--silence", "--skip-bav"], "flag_deny_list": ["--blind", "-b", "--remote-payloads", "--custom-payload", "--proxy", "--har-file-path", "--cookie-from-raw", "-H", "-d", "--found-action"], "required_approvals": ["recon_connectivity_approval"], "limits": {"max_seconds": 900, "max_packets_per_second": null, "max_requests_per_second": 5, "max_requests_total": 500, "max_output_bytes": 4194304, "max_hosts": 1}, "network_policy": {"other_egress": "deny", "egress_rule_id": "example-lab-dalfox-001", "egress_mode": "internal", "oc_tunnel": true}, "parser": {"id": "parser.dalfox.v1", "status": "unimplemented"}, "container_user": "1000:1000", "tmpfs": [{"path": "/tmp", "size_mb": 64}]},
+    {"id": "jwt_tool_checks", "tier": 1, "enabled_default": false, "loadable": false, "image": {"upstream": "ticarpi/jwt_tool:v2.3.0", "image_digest": "sha256:1828f4e611b29e78f6823275b4a715a02427897aa7cb7def3ed1a6e126ec4cbd"}, "argv_template": ["jwt_tool", "-t", "{target_url}", "-M", "pb", "-np", "-nr"], "flag_deny_list": ["-C", "-d", "-p", "-pc", "-pr", "-hc", "-X", "-I", "-S", "-T", "-R", "-ju", "-jw", "-pk", "-ps"], "required_approvals": ["recon_connectivity_approval"], "limits": {"max_seconds": 900, "max_packets_per_second": null, "max_requests_per_second": 5, "max_requests_total": 500, "max_output_bytes": 4194304, "max_hosts": 1}, "network_policy": {"other_egress": "deny", "egress_rule_id": "example-lab-jwt-tool-001", "egress_mode": "internal", "oc_tunnel": true}, "parser": {"id": "parser.jwt_tool.v1", "status": "unimplemented"}, "container_user": "1000:1000", "tmpfs": [{"path": "/tmp", "size_mb": 64}]}
+  ]
+}
