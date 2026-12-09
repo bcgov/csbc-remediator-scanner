@@ -31,8 +31,6 @@ authorized this app/run contract-editing exception on 2026-11-05; see
 This update does not change stage order. Development handoffs follow
 the verified-output and pending-acceptance record in [routing](../CONTEXT.md).
 Action permissions and the human merge gates remain separate.
-See the [product review](../test/reports/product-review-2026-11-03.md) for
-the proposed app/run isolation and acceptance criteria.
 
 The final report stage starts only after the owner accepts `06_recheck`. It
 always writes a local report first; an optional pull request requires an
