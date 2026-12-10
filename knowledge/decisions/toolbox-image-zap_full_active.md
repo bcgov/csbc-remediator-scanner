@@ -6,12 +6,12 @@ status: accepted
 tool: zap_full_active
 image_digest: sha256:9624669db72f54d86c4b46a7064518bd9bf79d8c61a4c31befa9923489f328af
 accepted_by: repository maintainer
-source: explicit owner statement in the development conversation 2026-11-25, "perfecto gracias, por esto un ticket ábrelo, regístralo y vemos que todo esté bien y cerramos el ticket si todo está bien"
+source: explicit owner statement in the development conversation 2026-11-25, "perfect, thanks, for this, open a ticket, record it, and we will check that everything is fine and close the ticket if everything is fine" (translated from Spanish)
 ---
 # Accept the ZAP image for zap_full_active
 
 The owner accepts this image for the tool `zap_full_active`. The owner was
-asked "¿Aceptas la imagen ZAP también para zap_full_active?" and answered with
+asked "Do you also accept the ZAP image for zap_full_active?" (translated from Spanish) and answered with
 the words in `source`.
 
 ### Image

@@ -16,7 +16,7 @@
               " | verdicts " + pairs(item.verdicts), "note"));
           }
         }
-        telemetryBody.append(element("p", "Credits: " + (metrics.credits === null ? "sin fuente todavía" :
+        telemetryBody.append(element("p", "Credits: " + (metrics.credits === null ? "no source yet" :
           JSON.stringify(metrics.credits)), "note"));
       } catch (error) { telemetryBody.append(element("p", "Telemetry unavailable: " + error.message, "note")); }
     };

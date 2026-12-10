@@ -13,7 +13,7 @@ export function Telemetry() {
       {err && <Note>{"Telemetry unavailable: " + err}</Note>}
       {v && !days.length && <Note>No runs recorded yet.</Note>}
       {days.map((d) => <div key={d}><strong>{d}</strong>{Object.entries<any>(v.by_day[d]).map(([t, i]) => <Note key={t}>{t + ": runs " + i.runs + " | counts " + pairs(i.counts) + " | verdicts " + pairs(i.verdicts)}</Note>)}</div>)}
-      {v && <Note>{"Credits: " + (v.credits === null ? "sin fuente todavía" : JSON.stringify(v.credits))}</Note>}
+      {v && <Note>{"Credits: " + (v.credits === null ? "no source yet" : JSON.stringify(v.credits))}</Note>}
     </Card>
   )
 }
