@@ -8,7 +8,7 @@ source: user authorization relayed by project coordinator
 
 The user requested evidence that lets humans reconstruct the scanner's actions
 and evaluations. The user confirmed the branch limit:
-"pero eso en dev enm y test main puede ser qu eno lo tenga por ahora".
+"but that in dev, and in test and main it may be that it does not have it for now" (translated from Spanish).
 
 The authorized implementation is local code, instructions, and offline unit
 tests in the existing dev checkout. There is no promotion to test or main.

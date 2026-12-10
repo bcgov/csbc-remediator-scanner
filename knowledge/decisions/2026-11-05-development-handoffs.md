@@ -6,8 +6,8 @@ source: user confirmation relayed by project coordinator
 ---
 # Development handoffs with pending human acceptance
 
-The user selected: "Continuar entre etapas; registrar para revisión y mantener
-gates de acciones riesgosas (Recomendado)".
+The user selected: "Continue between stages; record for review and keep
+gates on risky actions (Recommended)" (translated from Spanish).
 The user authorized the targeted Markdown instruction change in dev.
 
 This supersedes only the between-stage acceptance gate in

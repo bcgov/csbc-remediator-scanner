@@ -24,8 +24,8 @@ The user approved two separate assessment modes:
 - `agentic.py` remains a provider launcher. The local provider remains chat
   without a tool dispatcher.
 
-The user explicitly approved implementation with: "Sí, implementar este
-contrato en dev". This approval publishes the instruction change. It does not
+The user explicitly approved implementation with: "Yes, implement this
+contract in dev" (translated from Spanish). This approval publishes the instruction change. It does not
 authorize a target assessment or accept any assessment output.
 
 Related: [[../../AGENTS.md]] [[../../governance/rules.md]]

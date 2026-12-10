@@ -1,112 +1,112 @@
-Investigación del 13–14 de octubre de 2026. Template agnóstico de herramienta (Claude Code, GitHub Copilot, Codex/ChatGPT, Cursor, Gemini CLI, modelos locales).
-**Leyenda**
-- ✅ Verificado en fuente primaria o independiente
-- ⚠️ Afirmado por el autor o el proveedor, sin verificación independiente
-- ❓ No verificado / inferencia propia
+Research from 13–14 October 2026. Tool-agnostic template (Claude Code, GitHub Copilot, Codex/ChatGPT, Cursor, Gemini CLI, local models).
+**Legend**
+- ✅ Verified in a primary or independent source
+- ⚠️ Claimed by the author or the vendor, with no independent verification
+- ❓ Not verified / own inference
 ---
-## 1. Resumen
-- **Decisión:** usar **un solo agente** que recorre una **estructura de carpetas** (método ICM), en vez de un sistema multi-agente o un framework.
-- **Por qué:** es más barato en tokens, se puede auditar en git, no depende de un framework que quede obsoleto y funciona con cualquier herramienta que lea archivos.
-- **Memoria:** carpeta `knowledge/` con formato estilo OKF (markdown + YAML, versionado en git).
-- **Mejora continua:** si un problema se repite, se corrige la fuente (instrucciones), no solo el output.
-- **Multi-agente** se reserva para tareas grandes y paralelizables, cuando haya evidencia de que hace falta.
+## 1. Summary
+- **Decision:** use **one agent** that works through a **folder structure** (ICM method). Do not use a multi-agent system or a framework.
+- **Why:** it costs fewer tokens, you can audit it in git, it does not depend on a framework that becomes obsolete, and it works with any tool that reads files.
+- **Memory:** a `knowledge/` folder in OKF style (markdown + YAML, versioned in git).
+- **Continuous improvement:** if a problem repeats, fix the source (the instructions). Do not fix only the output.
+- **Multi-agent** is for large tasks that can run in parallel, when there is evidence that it is needed.
 ---
-## 2. Hallazgos
-### 2.1 Un agente vs. multi-agente
-- ✅ Anthropic: muchos equipos invirtieron meses en arquitecturas multi-agente y luego vieron que mejorar el prompt de un solo agente daba resultados equivalentes. Los sistemas multi-agente usan entre **3 y 10 veces más tokens**. Multi-agente rinde mejor en tres casos: contexto contaminado, tareas paralelizables o especialización que mejora la selección de herramientas.
-- ✅ Cognition (Devin) publicó "Don't Build Multi-Agents": los sistemas multi-agente son frágiles, difíciles de depurar y los agentes con contexto parcial toman decisiones que chocan. Meses después matizó: implementaron algunos flujos multi-agente específicos.
-### 2.2 Ruflo (antes Claude Flow)
-- ✅ Capa de orquestación open source (MIT) **sobre** Claude Code/Codex: swarms con agente "queen", más de 60 agentes, memoria propia, más de 300 herramientas MCP.
-- ⚠️ Las cifras de ahorro (50–75% de tokens) vienen del proyecto o de guías que lo promocionan. No hay benchmarks independientes.
-- **Conclusión:** no sirve como base; agrega complejidad. Como mucho, un experimento acotado.
+## 2. Findings
+### 2.1 One agent vs. multi-agent
+- ✅ Anthropic: many teams spent months on multi-agent architectures. Then they found that a better prompt for one agent gave equal results. Multi-agent systems use **3 to 10 times more tokens**. Multi-agent works better in three cases: polluted context, tasks that can run in parallel, or specialization that improves tool selection.
+- ✅ Cognition (Devin) published "Don't Build Multi-Agents": multi-agent systems are fragile and hard to debug. Agents with partial context make decisions that conflict. Months later, they softened this view: they built some specific multi-agent flows.
+### 2.2 Ruflo (formerly Claude Flow)
+- ✅ Open source (MIT) orchestration layer **on top of** Claude Code/Codex: swarms with a "queen" agent, more than 60 agents, its own memory, more than 300 MCP tools.
+- ⚠️ The savings figures (50–75% of tokens) come from the project or from guides that promote it. There are no independent benchmarks.
+- **Conclusion:** it is not suitable as a base. It adds complexity. At most, use it in a limited experiment.
 ### 2.3 ICM — Interpretable Context Methodology (Jake Van Clief)
-- ✅ Paper en arXiv (2603.16021, v2 del 18-mar-2026), con coautor David McDermott, afiliación "Eduba, University of Edinburgh". Es un **preprint, sin revisión de pares**.
-- ✅ Idea central: carpetas numeradas = etapas; archivos markdown = instrucciones y contexto; un agente lee los archivos correctos en el momento correcto; scripts locales hacen lo que no necesita IA.
-- ✅ **5 capas de contexto:**
-| Capa | Archivo | Pregunta que responde | Tokens aprox. ⚠️ |
+- ✅ Paper on arXiv (2603.16021, v2 of 18 Mar 2026), with co-author David McDermott, affiliation "Eduba, University of Edinburgh". It is a **preprint, with no peer review**.
+- ✅ Core idea: numbered folders are stages. Markdown files are instructions and context. One agent reads the right files at the right time. Local scripts do the work that does not need AI.
+- ✅ **5 context layers:**
+| Layer | File | Question it answers | Approx. tokens ⚠️ |
 |---|---|---|---|
-| 0 | Archivo de identidad (CLAUDE.md en el paper) | ¿Dónde estoy? | ~800 |
-| 1 | CONTEXT.md raíz | ¿Adónde voy? | ~300 |
-| 2 | CONTEXT.md de cada etapa | ¿Qué hago? (Inputs / Process / Outputs) | 200–500 |
-| 3 | references/, governance/ | ¿Qué reglas aplican? (estable entre corridas) | 500–2.000 |
-| 4 | output/ | ¿Con qué trabajo? (cambia en cada corrida) | varía |
-- ⚠️ Según el paper, cada etapa carga 2.000–8.000 tokens, contra más de 40.000 si se carga todo de una vez. Son ejemplos del autor, no una medición controlada.
-- ✅ **Límites que reconoce el propio paper:** datos informales de una comunidad de 52 miembros, solo por invitación (sesgo de selección y de entusiasmo); ninguna comparación controlada contra cargar todo el contexto; probado solo con Claude Opus/Sonnet 4.6.
-- ✅ **Dónde no sirve, según el paper:** colaboración multi-agente en tiempo real, sistemas con muchos usuarios concurrentes y ramificación automática compleja.
-- ✅ **Principio "edita la fuente":** corregir el output es como parchar el binario (arregla esta corrida); corregir la instrucción o la referencia arregla todas las futuras. Si se corrige lo mismo varias veces, eso indica que hay que cambiar la fuente.
-- ✅ **Quién es Jake:** ex marine de EE.UU. (enlistado en 2015), graduado de Flagler College en ciencia política. Tiene una comunidad en Skool (Clief Notes) con nivel gratis y un VIP de $97/mes. ❓ No confirmé su cargo exacto en Edinburgh.
-- ❓ Casi no hay opinión independiente: lo que aparece viene de su comunidad o de gente que lo adoptó. No encontré críticas en Reddit ni Hacker News.
-### 2.4 OKF — Open Knowledge Format (memoria)
-- ✅ Especificación de Google Cloud (v0.1, junio 2026; algunas implementaciones ya usan v0.2): una carpeta de archivos markdown con encabezado YAML, enlazados entre sí, con un `index.md` por carpeta.
-- ✅ Pros: portable, legible por humanos y agentes, versionable en git, y los enlaces forman un grafo.
-- ⚠️ Contras: es muy nuevo; no está claro que este formato sea el que sobreviva (aunque markdown + git es una apuesta segura); la memoria puede acumular basura si nadie la cuida.
-- **ICM y OKF son complementarios:** ICM = flujo de trabajo, OKF = memoria. El flujo lee de la memoria y escribe de vuelta.
-### 2.5 Context engineering según Anthropic (sept. 2025)
-- ✅ El contexto es un recurso finito; más tokens puede significar peor rendimiento.
-- ✅ Técnicas para tareas largas: **compactar** (resumir y reiniciar), **notas estructuradas** fuera del contexto (tipo NOTES.md) y **sub-agentes** con contexto limpio.
-- ✅ Advertencia: los resúmenes demasiado agresivos pueden perder detalles importantes. Conviene priorizar no perder nada y después afinar.
-### 2.6 Cuándo se carga el contexto (Claude Code como referencia)
-- ✅ Al iniciar: el archivo de instrucciones raíz, más el nombre y la descripción de cada skill (~100 tokens por skill según la documentación oficial).
-- ⚠️ Hay reportes en GitHub de que en la práctica se carga más que eso (un usuario midió 4–5 mil tokens con 81 skills).
-- ✅ A demanda: el cuerpo del skill cuando se usa, los archivos extra cuando la tarea llega a ellos, y los archivos de las carpetas solo cuando el agente los abre.
-- ✅ Después de compactar se vuelve a leer el archivo raíz.
-- ❓ Las demás herramientas tienen mecanismos parecidos, pero no los verifiqué en detalle.
-### 2.7 Archivos de entrada por herramienta
-| Herramienta | Archivos que lee |
+| 0 | Identity file (CLAUDE.md in the paper) | Where am I? | ~800 |
+| 1 | Root CONTEXT.md | Where do I go? | ~300 |
+| 2 | CONTEXT.md of each stage | What do I do? (Inputs / Process / Outputs) | 200–500 |
+| 3 | references/, governance/ | Which rules apply? (stable between runs) | 500–2,000 |
+| 4 | output/ | What do I work with? (changes in each run) | varies |
+- ⚠️ According to the paper, each stage loads 2,000–8,000 tokens, against more than 40,000 if everything loads at once. These are the author's examples, not a controlled measurement.
+- ✅ **Limits that the paper itself states:** informal data from a community of 52 members, by invitation only (selection bias and enthusiasm bias); no controlled comparison against loading all the context; tested only with Claude Opus/Sonnet 4.6.
+- ✅ **Where it does not work, according to the paper:** real-time multi-agent collaboration, systems with many concurrent users, and complex automatic branching.
+- ✅ **"Edit the source" principle:** to fix the output is like to patch the binary (it fixes this run). To fix the instruction or the reference fixes all future runs. If you make the same correction many times, change the source.
+- ✅ **Who Jake is:** former US Marine (enlisted in 2015), graduate of Flagler College in political science. He has a community on Skool (Clief Notes) with a free tier and a VIP tier at $97/month. ❓ I did not confirm his exact position at Edinburgh.
+- ❓ There is almost no independent opinion. What exists comes from his community or from people who adopted it. I found no criticism on Reddit or Hacker News.
+### 2.4 OKF — Open Knowledge Format (memory)
+- ✅ Specification from Google Cloud (v0.1, June 2026; some implementations already use v0.2): a folder of markdown files with a YAML header, linked to each other, with one `index.md` per folder.
+- ✅ Pros: portable, readable by humans and agents, versioned in git, and the links form a graph.
+- ⚠️ Cons: it is very new. It is not clear that this format will survive (but markdown + git is a safe bet). Memory can collect junk if nobody maintains it.
+- **ICM and OKF are complementary:** ICM = workflow, OKF = memory. The workflow reads from memory and writes back to it.
+### 2.5 Context engineering according to Anthropic (Sept. 2025)
+- ✅ Context is a finite resource. More tokens can mean worse performance.
+- ✅ Techniques for long tasks: **compaction** (summarize and restart), **structured notes** outside the context (like NOTES.md), and **sub-agents** with clean context.
+- ✅ Warning: summaries that are too aggressive can lose important details. First, make sure you lose nothing. Then tune.
+### 2.6 When the context loads (Claude Code as reference)
+- ✅ At start: the root instruction file, plus the name and description of each skill (~100 tokens per skill, according to the official documentation).
+- ⚠️ There are reports on GitHub that more than this loads in practice (one user measured 4–5 thousand tokens with 81 skills).
+- ✅ On demand: the skill body when the skill is used, extra files when the task reaches them, and the files in folders only when the agent opens them.
+- ✅ After compaction, the root file is read again.
+- ❓ The other tools have similar mechanisms, but I did not verify them in detail.
+### 2.7 Input files by tool
+| Tool | Files it reads |
 |---|---|
-| Claude Code ✅ | CLAUDE.md (admite `@imports`) |
-| GitHub Copilot ✅ | AGENTS.md, .github/copilot-instructions.md, .github/instructions/*.instructions.md (Copilot CLI además lee CLAUDE.md y GEMINI.md) |
-| Codex / ChatGPT ✅ | AGENTS.md (jerárquico: manda el más cercano) |
+| Claude Code ✅ | CLAUDE.md (supports `@imports`) |
+| GitHub Copilot ✅ | AGENTS.md, .github/copilot-instructions.md, .github/instructions/*.instructions.md (Copilot CLI also reads CLAUDE.md and GEMINI.md) |
+| Codex / ChatGPT ✅ | AGENTS.md (hierarchical: the nearest file wins) |
 | Cursor ✅ | AGENTS.md, CLAUDE.md, .cursor/rules/*.mdc |
 | Gemini CLI ✅ | GEMINI.md, AGENTS.md |
-| Aider / OpenCode / Goose ✅ | AGENTS.md o su propio archivo |
-| Modelo local (Ollama) ❓ | Depende del agente que lo use. El chat de Open WebUI por sí solo no navega carpetas. |
-- ✅ **Riesgo:** reglas que se contradicen entre AGENTS.md y CLAUDE.md confunden al agente.
-- ✅ **Mitigación:** AGENTS.md como fuente única; los demás archivos son adaptadores de una línea; herramientas como `whichrules` detectan conflictos (y pueden hacer fallar el CI).
-### 2.8 Complementos evaluados
-| Herramienta | Qué hace | Estado | Uso recomendado |
+| Aider / OpenCode / Goose ✅ | AGENTS.md or its own file |
+| Local model (Ollama) ❓ | Depends on the agent that uses it. The Open WebUI chat alone does not browse folders. |
+- ✅ **Risk:** rules that contradict each other between AGENTS.md and CLAUDE.md confuse the agent.
+- ✅ **Mitigation:** AGENTS.md is the single source. The other files are one-line adapters. Tools such as `whichrules` detect conflicts (and can fail the CI).
+### 2.8 Complements evaluated
+| Tool | What it does | Status | Recommended use |
 |---|---|---|---|
-| **ASD-STE100** (inglés técnico simplificado) | Estándar aeroespacial: frases cortas, voz activa, una acción por oración | ✅ estándar real; ⚠️ mejoras reportadas por autores de skills | Escribir las instrucciones de las carpetas |
-| **Ponytail** | Skill que evita que el agente sobre-construya (escalera de decisiones) | ✅ 162k estrellas, v5 del 7-oct-2026; ⚠️ benchmarks del autor | Opcional para tareas de código |
-| **Caveman** | Acorta las respuestas; caveman-compress comprime archivos de memoria (~45%) | ⚠️ cifras del autor; agrega 1–1,5k tokens por turno; la prosa es ~6% de una sesión típica | Comprimir archivos grandes de referencia |
-| **Jev** (TypeSafe AI) | Modelo de decisiones tipadas, no genera texto; $0,042/M entrada, salida gratis | ✅ evaluaciones independientes: bueno en decisiones simples, débil en multi-paso; solo nube | Ruteo y clasificación baratos. ❓ Revisar política de datos antes de usarlo |
-| **n8n** | Automatización visual | ✅ útil para flujos definidos e integraciones | Disparadores e integraciones, no la lógica del agente |
-| **JEPA** (LeCun) | Arquitectura de investigación (visión/video/robótica) | ✅ no hay modelo usable para código o chat | No aplica hoy |
-### 2.9 Métricas
-- ✅ Tiempo: el agente puede registrarlo exacto con `date -Iseconds` al inicio y fin de cada etapa.
-- ✅ Tokens: **el agente no puede contar sus propios tokens con fiabilidad**. Hay que sacarlos de la herramienta. Claude Code guarda las sesiones en JSONL en `~/.claude/projects/` y soporta OpenTelemetry.
-- ❓ Copilot, Codex, Cursor y modelos locales: no verifiqué dónde exponen el uso de tokens.
+| **ASD-STE100** (Simplified Technical English) | Aerospace standard: short sentences, active voice, one action per sentence | ✅ real standard; ⚠️ improvements reported by skill authors | Write the folder instructions |
+| **Ponytail** | Skill that stops the agent from over-building (decision ladder) | ✅ 162k stars, v5 of 7 Oct 2026; ⚠️ author's benchmarks | Optional for code tasks |
+| **Caveman** | Makes responses shorter; caveman-compress compresses memory files (~45%) | ⚠️ author's figures; adds 1–1.5k tokens per turn; prose is ~6% of a typical session | Compress large reference files |
+| **Jev** (TypeSafe AI) | Typed decision model, does not generate text; $0.042/M input, output free | ✅ independent evaluations: good at simple decisions, weak at multi-step; cloud only | Cheap routing and classification. ❓ Check the data policy before use |
+| **n8n** | Visual automation | ✅ useful for defined flows and integrations | Triggers and integrations, not the agent logic |
+| **JEPA** (LeCun) | Research architecture (vision/video/robotics) | ✅ no usable model for code or chat | Not applicable today |
+### 2.9 Metrics
+- ✅ Time: the agent can record exact time with `date -Iseconds` at the start and end of each stage.
+- ✅ Tokens: **the agent cannot count its own tokens reliably**. Get them from the tool. Claude Code saves sessions in JSONL in `~/.claude/projects/` and supports OpenTelemetry.
+- ❓ Copilot, Codex, Cursor and local models: I did not verify where they show token usage.
 ---
 ## 3. Template
-### 3.1 Estructura
+### 3.1 Structure
 ```
 project/
-├── AGENTS.md                 # Capa 0: fuente única de instrucciones
-├── adapters/                 # Copiar solo los que use cada herramienta
-│   ├── CLAUDE.md             #   → raíz del repo
+├── AGENTS.md                 # Layer 0: single source of instructions
+├── adapters/                 # Copy only the ones each tool uses
+│   ├── CLAUDE.md             #   → repo root
 │   ├── copilot-instructions.md  # → .github/
-│   └── GEMINI.md             #   → raíz del repo
-├── CONTEXT.md                # Capa 1: ruteo de tareas a etapas
-├── governance/                  # Capa 3: estable entre corridas
-│   ├── rules.md              #   reglas globales (STE, minimalismo, seguridad)
+│   └── GEMINI.md             #   → repo root
+├── CONTEXT.md                # Layer 1: routing of tasks to stages
+├── governance/                  # Layer 3: stable between runs
+│   ├── rules.md              #   global rules (STE, minimalism, security)
 │   └── prompts/
-│       ├── CONTEXT.md        #   índice de la librería de prompts
+│       ├── CONTEXT.md        #   index of the prompt library
 │       ├── review.md
 │       └── summarize.md
-├── knowledge/                   # Memoria estilo OKF
+├── knowledge/                   # OKF-style memory
 │   ├── index.md
 │   └── decisions/
 │       └── example-decision.md
 ├── pipeline/
 │   ├── 01_discover/
-│   │   ├── CONTEXT.md        # Capa 2: contrato de la etapa
-│   │   ├── references/       # Capa 3: solo para esta etapa
-│   │   └── output/           # Capa 4: resultado + summary.md
+│   │   ├── CONTEXT.md        # Layer 2: stage contract
+│   │   ├── references/       # Layer 3: only for this stage
+│   │   └── output/           # Layer 4: result + summary.md
 │   ├── 02_build/
 │   │   └── ...
 │   └── 03_review/
 │       └── ...
-└── run-log.md                # Tiempos y tokens por corrida
+└── run-log.md                # Times and tokens per run
 ```
 ### 3.2 `AGENTS.md`
 ```markdown
@@ -138,21 +138,21 @@ If the user corrects the same kind of problem more than once, propose a change t
 ## End of each run
 Report in 4 lines: what you did, what you skipped, what you did not verify, total time and tokens.
 ```
-### 3.3 Adaptadores (una línea cada uno)
-`adapters/CLAUDE.md` → copiar a la raíz:
+### 3.3 Adapters (one line each)
+`adapters/CLAUDE.md` → copy to the root:
 ```markdown
 @AGENTS.md
 ```
-`adapters/copilot-instructions.md` → copiar a `.github/`:
+`adapters/copilot-instructions.md` → copy to `.github/`:
 ```markdown
 Follow the instructions in AGENTS.md at the repository root.
 ```
-`adapters/GEMINI.md` → copiar a la raíz:
+`adapters/GEMINI.md` → copy to the root:
 ```markdown
 Follow the instructions in AGENTS.md at the repository root.
 ```
-> Codex y Cursor leen AGENTS.md directamente. Para Copilot y Gemini, AGENTS.md también es leído según las fuentes; el adaptador es por si acaso. No pongas reglas propias en los adaptadores.
-### 3.4 `CONTEXT.md` (capa 1, ruteo)
+> Codex and Cursor read AGENTS.md directly. For Copilot and Gemini, the sources say they also read AGENTS.md. The adapter is only for safety. Do not put your own rules in the adapters.
+### 3.4 `CONTEXT.md` (layer 1, routing)
 ```markdown
 # Routing
 | If the task is... | Go to stage |
@@ -176,7 +176,7 @@ Before you write code or files:
 ## Never cut
 Validation, error handling, security, accessibility.
 ```
-### 3.6 `governance/prompts/CONTEXT.md` (índice de la librería)
+### 3.6 `governance/prompts/CONTEXT.md` (library index)
 ```markdown
 # Prompt library
 | File | Use when |
@@ -185,7 +185,7 @@ Validation, error handling, security, accessibility.
 | summarize.md | Writing output/summary.md at the end of a stage |
 Load a prompt only when a stage's Inputs table lists it.
 ```
-### 3.7 `pipeline/01_discover/CONTEXT.md` (capa 2, contrato)
+### 3.7 `pipeline/01_discover/CONTEXT.md` (layer 2, contract)
 ```markdown
 # Stage 01: Discover
 ## Inputs
@@ -224,7 +224,7 @@ Do not fix problems here. Report them.
 ## Verify
 - Each done criterion has a pass or fail.
 ```
-### 3.9 `knowledge/` (estilo OKF)
+### 3.9 `knowledge/` (OKF style)
 `knowledge/index.md`:
 ```markdown
 # Memory index
@@ -255,61 +255,61 @@ Related: [[../index.md]]
 | 03_review | | | | |
 | Total | | | | |
 ```
-### 3.11 Cómo usarlo por herramienta
-| Herramienta | Qué hacer |
+### 3.11 How to use it by tool
+| Tool | What to do |
 |---|---|
-| Claude Code | Copiar `adapters/CLAUDE.md` a la raíz |
-| GitHub Copilot | Copiar `adapters/copilot-instructions.md` a `.github/` |
-| Codex / ChatGPT | Nada extra: lee AGENTS.md |
-| Cursor | Nada extra: lee AGENTS.md |
-| Gemini CLI | Copiar `adapters/GEMINI.md` a la raíz |
-| Modelo local | Usar un agente que lea archivos (Aider, OpenCode, Goose) ❓ compatibilidad con Ollama no verificada |
+| Claude Code | Copy `adapters/CLAUDE.md` to the root |
+| GitHub Copilot | Copy `adapters/copilot-instructions.md` to `.github/` |
+| Codex / ChatGPT | Nothing extra: it reads AGENTS.md |
+| Cursor | Nothing extra: it reads AGENTS.md |
+| Gemini CLI | Copy `adapters/GEMINI.md` to the root |
+| Local model | Use an agent that reads files (Aider, OpenCode, Goose) ❓ Ollama compatibility not verified |
 ---
-## 4. Por qué cada pieza
-| Pieza | Justificación | Fuente |
+## 4. Why each part
+| Part | Reason | Source |
 |---|---|---|
-| Un agente | Multi-agente usa 3–10x más tokens; un agente bien guiado suele bastar | Anthropic; Cognition |
-| Carpetas numeradas | El orden de ejecución se ve en la estructura; cambiar el orden = renombrar carpetas | Paper ICM |
-| AGENTS.md como fuente única | Es el archivo que comparten más herramientas; evita reglas contradictorias | whichrules; estándares por herramienta |
-| Adaptadores de una línea | Las herramientas que no leen AGENTS.md apuntan a él sin duplicar reglas | Docs de Claude Code (@imports) |
-| CONTEXT.md por etapa con tabla de Inputs | Hace explícito, editable y auditable qué carga cada etapa | Paper ICM, capa 2 |
-| Capa 3 separada de capa 4 | Reglas estables vs. material de cada corrida; el modelo las trata distinto | Paper ICM |
-| Cargar solo la etapa actual | Menos contexto irrelevante = mejor rendimiento | Anthropic; paper ICM ("lost in the middle") |
-| `summary.md` entre etapas | Notas estructuradas fuera del contexto; facilita compactar | Anthropic (context engineering) |
-| Límite de 15 líneas en el resumen | Equilibrio entre ahorro y no perder detalles; ❓ ajustable, sin medir | Advertencia de Anthropic sobre resúmenes agresivos |
-| Sección Verify | La IA revisa contra un criterio definido antes de entregar | Paper ICM (propuesta a futuro) |
-| Preguntas antes de empezar | Evita trabajo sobre supuestos equivocados | ICM (cuestionario); Grill Me |
-| Librería de prompts con índice | Reutilizar sin cargar todo; cada etapa referencia solo lo que usa | Paper ICM (ruteo dentro de capa 3) |
-| `knowledge/` estilo OKF | Memoria portable, legible y versionada | Especificación OKF |
-| Reglas STE | Menos ambigüedad en las instrucciones | ASD-STE100 |
-| Escalera minimalista | Evita sobre-construir | Ponytail |
-| Métricas con `date` y la herramienta | El agente no puede contar sus tokens; el tiempo sí lo mide exacto | Docs de OpenTelemetry en Claude Code |
-| Corregir la fuente | Un arreglo en la instrucción vale para todas las corridas futuras | Paper ICM, sección 6.3 |
+| One agent | Multi-agent uses 3–10x more tokens. One well-guided agent is usually enough | Anthropic; Cognition |
+| Numbered folders | The run order is visible in the structure. To change the order, rename folders | ICM paper |
+| AGENTS.md as single source | Most tools share this file. It prevents contradicting rules | whichrules; per-tool standards |
+| One-line adapters | Tools that do not read AGENTS.md point to it. No rules are duplicated | Claude Code docs (@imports) |
+| CONTEXT.md per stage with an Inputs table | It makes what each stage loads explicit, editable and auditable | ICM paper, layer 2 |
+| Layer 3 separate from layer 4 | Stable rules vs. material from each run. The model treats them differently | ICM paper |
+| Load only the current stage | Less irrelevant context = better performance | Anthropic; ICM paper ("lost in the middle") |
+| `summary.md` between stages | Structured notes outside the context. It makes compaction easier | Anthropic (context engineering) |
+| 15-line limit on the summary | Balance between savings and not losing details; ❓ adjustable, not measured | Anthropic's warning about aggressive summaries |
+| Verify section | The AI checks against a defined criterion before delivery | ICM paper (future proposal) |
+| Questions before starting | It prevents work based on wrong assumptions | ICM (questionnaire); Grill Me |
+| Prompt library with index | Reuse without loading everything. Each stage references only what it uses | ICM paper (routing inside layer 3) |
+| `knowledge/` in OKF style | Portable, readable, versioned memory | OKF specification |
+| STE rules | Less ambiguity in the instructions | ASD-STE100 |
+| Minimalist ladder | It prevents over-building | Ponytail |
+| Metrics with `date` and the tool | The agent cannot count its tokens. It can measure time exactly | OpenTelemetry docs in Claude Code |
+| Fix the source | A fix in the instruction is valid for all future runs | ICM paper, section 6.3 |
 ---
-## 5. Riesgos y lo no verificado
-- ICM solo se probó con modelos Claude. Con otros modelos, sobre todo locales y chicos, hay que medir. ❓
-- No hay comparación controlada que demuestre que ICM mejora la calidad. ⚠️
-- La evidencia sobre ICM viene casi toda de su autor y su comunidad. ⚠️
-- OKF es muy nuevo y puede cambiar. ⚠️
-- Las cifras de ahorro de Ruflo, Caveman y Ponytail las miden sus propios autores. ⚠️
-- Dónde ver el uso de tokens fuera de Claude Code. ❓
-- La política de datos de Jev para uso en gobierno. ❓
-- Con multi-etapa sin humano entre etapas, los errores se acumulan; el paper está diseñado con revisión humana en cada etapa. ✅
+## 5. Risks and what is not verified
+- ICM was tested only with Claude models. With other models, mainly small local ones, you must measure. ❓
+- There is no controlled comparison that shows that ICM improves quality. ⚠️
+- The evidence about ICM comes almost all from its author and his community. ⚠️
+- OKF is very new and can change. ⚠️
+- The savings figures of Ruflo, Caveman and Ponytail are measured by their own authors. ⚠️
+- Where to see token usage outside Claude Code. ❓
+- The data policy of Jev for government use. ❓
+- With multi-stage and no human between stages, errors accumulate. The paper is designed with human review at each stage. ✅
 ---
-## 6. Fuentes
-**Un agente vs. multi-agente**
+## 6. Sources
+**One agent vs. multi-agent**
 - Anthropic — Building multi-agent systems: https://www.claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them
 - Cognition — Don't Build Multi-Agents: https://cognition.ai/blog/dont-build-multi-agents
-- Resumen del debate: https://patmcguinness.substack.com/p/the-ai-agent-architecture-debate
-**ICM y Jake Van Clief**
-- Paper ICM (arXiv): https://arxiv.org/abs/2603.16021
+- Summary of the debate: https://patmcguinness.substack.com/p/the-ai-agent-architecture-debate
+**ICM and Jake Van Clief**
+- ICM paper (arXiv): https://arxiv.org/abs/2603.16021
 - ICM Architect (GitHub): https://github.com/RinDig/icm-architect
-- Flagler College sobre Jake: https://www.flagler.edu/news-events/news/uncovering-benefits-ai-education-flagler-grads-journey
-- Reseña de Clief Notes: https://aifunnelinsider.com/clief-notes-review-2026/
-- ICM vs OKF (comunidad): https://www.skool.com/cliefnotes/icm-vs-okf?p=42282a25
+- Flagler College on Jake: https://www.flagler.edu/news-events/news/uncovering-benefits-ai-education-flagler-grads-journey
+- Review of Clief Notes: https://aifunnelinsider.com/clief-notes-review-2026/
+- ICM vs OKF (community): https://www.skool.com/cliefnotes/icm-vs-okf?p=42282a25
 **OKF**
-- Resumen de la especificación: https://agentic-ai.readthedocs.io/en/latest/Standards/open-knowledge-format/
-- OKF explicado: https://alexop.dev/posts/open-knowledge-format-markdown-frontmatter-agent-knowledge/
+- Summary of the specification: https://agentic-ai.readthedocs.io/en/latest/Standards/open-knowledge-format/
+- OKF explained: https://alexop.dev/posts/open-knowledge-format-markdown-frontmatter-agent-knowledge/
 ## What we learned making evidence end to end (2026-11-26)
 - `identity/AGENTS.md` was not read through the layer door (`FIXED_FILES`), and Copilot auto-loaded the root `AGENTS.md`. Fixed: door read and `--no-custom-instructions` (eda19d9, ed6dce8).
 - The Rust gate decision and the container exit and time were not recorded. Fixed: `toolrun` event (7e89b47).
